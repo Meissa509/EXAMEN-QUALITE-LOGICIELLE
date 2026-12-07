@@ -1,0 +1,12 @@
+# Environnement virtuel Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Ignorer les autres fichiers de résultats éventuels, mais garder report.html et log.html
+*results*/output.xml
+*results*/*.png
+!report.html
+!log.html
