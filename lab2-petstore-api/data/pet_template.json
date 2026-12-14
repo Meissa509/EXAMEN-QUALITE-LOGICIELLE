@@ -1,0 +1,18 @@
+{
+  "id": 0,
+  "category": {
+    "id": 1,
+    "name": "Dogs"
+  },
+  "name": "Rex",
+  "photoUrls": [
+    "https://example.com/rex.jpg"
+  ],
+  "tags": [
+    {
+      "id": 1,
+      "name": "lab2-m1gl"
+    }
+  ],
+  "status": "available"
+}

@@ -1,0 +1,1110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.5.1 (Python 3.13.17 on win32)" generated="2026-12-14T18:15:15.526230" rpa="false" schemaversion="5">
+<suite id="s1" name="Petstore Tests" source="C:\Users\pc\Desktop\EXAMEN-QUALITE-LOGICIELLE\lab2-petstore-api\tests\petstore_tests.robot">
+<kw name="Init Petstore Session" owner="petstore_keywords" type="SETUP">
+<kw name="Create Session" owner="RequestsLibrary">
+<msg time="2026-12-14T18:15:15.928819" level="INFO">Creating Session using : alias=petstore, url=https://petstore.swagger.io/v2, headers={'Content-Type': 'application/json', 'Accept': 'application/json'},                     cookies={}, auth=None, timeout=None, proxies=None, verify=False,                     debug=0 </msg>
+<arg>${PETSTORE_ALIAS}</arg>
+<arg>${BASE_URL}</arg>
+<arg>headers=${DEFAULT_HEADERS}</arg>
+<doc>Create Session: create a HTTP session to a server</doc>
+<status status="PASS" start="2026-12-14T18:15:15.928557" elapsed="0.000857"/>
+</kw>
+<status status="PASS" start="2026-12-14T18:15:15.927888" elapsed="0.001637"/>
+</kw>
+<test id="s1-t1" name="Étape 1 - Scénario CRUD nominal complet sur /pet" line="8">
+<kw name="Generate Unique Pet Id" owner="petstore_keywords">
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-12-14T18:15:15.930901" level="INFO">${timestamp} = 972115930</msg>
+<var>${timestamp}</var>
+<arg>int(__import__('time').time() * 1000) % 900000000 + 100000000</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-12-14T18:15:15.930422" elapsed="0.000524"/>
+</kw>
+<return>
+<value>${timestamp}</value>
+<status status="PASS" start="2026-12-14T18:15:15.931003" elapsed="0.000048"/>
+</return>
+<msg time="2026-12-14T18:15:15.931186" level="INFO">${pet_id} = 972115930</msg>
+<var>${pet_id}</var>
+<status status="PASS" start="2026-12-14T18:15:15.930134" elapsed="0.001081"/>
+</kw>
+<kw name="Build Pet Payload" owner="petstore_keywords">
+<kw name="Get File" owner="OperatingSystem">
+<msg time="2026-12-14T18:15:15.931958" level="INFO" html="true">Getting file '&lt;a href="file://C:\Users\pc\Desktop\EXAMEN-QUALITE-LOGICIELLE\lab2-petstore-api\data\pet_template.json"&gt;C:\Users\pc\Desktop\EXAMEN-QUALITE-LOGICIELLE\lab2-petstore-api\data\pet_template.json&lt;/a&gt;'.</msg>
+<msg time="2026-12-14T18:15:15.938637" level="INFO">${raw} = {
+  "id": 0,
+  "category": {
+    "id": 1,
+    "name": "Dogs"
+  },
+  "name": "Rex",
+  "photoUrls": [
+    "https://example.com/rex.jpg"
+  ],
+  "tags": [
+    {
+      "id": 1,
+      "name": "lab2-m1gl"
+  ...</msg>
+<var>${raw}</var>
+<arg>${PET_TEMPLATE_FILE}</arg>
+<doc>Returns the contents of a specified file.</doc>
+<status status="PASS" start="2026-12-14T18:15:15.931825" elapsed="0.006868"/>
+</kw>
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-12-14T18:15:15.939533" level="INFO">${payload} = {'id': 0, 'category': {'id': 1, 'name': 'Dogs'}, 'name': 'Rex', 'photoUrls': ['https://example.com/rex.jpg'], 'tags': [{'id': 1, 'name': 'lab2-m1gl'}], 'status': 'available'}</msg>
+<var>${payload}</var>
+<arg>json.loads('''${raw}''')</arg>
+<arg>modules=json</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-12-14T18:15:15.938931" elapsed="0.000639"/>
+</kw>
+<kw name="Set To Dictionary" owner="Collections">
+<arg>${payload}</arg>
+<arg>id=${pet_id}</arg>
+<arg>name=${name}</arg>
+<arg>status=${status}</arg>
+<doc>Adds the given `key_value_pairs` and/or `items` to the `dictionary`.</doc>
+<status status="PASS" start="2026-12-14T18:15:15.939740" elapsed="0.000416"/>
+</kw>
+<return>
+<value>${payload}</value>
+<status status="PASS" start="2026-12-14T18:15:15.940229" elapsed="0.000052"/>
+</return>
+<msg time="2026-12-14T18:15:15.940433" level="INFO">${create_payload} = {'id': 972115930, 'category': {'id': 1, 'name': 'Dogs'}, 'name': 'Rex_M1GL', 'photoUrls': ['https://example.com/rex.jpg'], 'tags': [{'id': 1, 'name': 'lab2-m1gl'}], 'status': 'available'}</msg>
+<var>${create_payload}</var>
+<arg>${pet_id}</arg>
+<arg>Rex_M1GL</arg>
+<arg>available</arg>
+<status status="PASS" start="2026-12-14T18:15:15.931475" elapsed="0.008988"/>
+</kw>
+<kw name="Create Pet" owner="petstore_keywords">
+<kw name="POST On Session" owner="RequestsLibrary">
+<msg time="2026-12-14T18:15:16.888083" level="INFO">POST Request : url=https://petstore.swagger.io/v2/pet 
+ path_url=/v2/pet 
+ headers={'User-Agent': 'python-requests/2.34.2', 'Accept-Encoding': 'gzip, deflate', 'Accept': 'application/json', 'Connection': 'keep-alive', 'Content-Type': 'application/json', 'Content-Length': '187'} 
+ body=b'{"id": 972115930, "category": {"id": 1, "name": "Dogs"}, "name": "Rex_M1GL", "photoUrls": ["https://example.com/rex.jpg"], "tags": [{"id": 1, "name": "lab2-m1gl"}], "status": "available"}' 
+ </msg>
+<msg time="2026-12-14T18:15:16.888240" level="INFO">POST Response : url=https://petstore.swagger.io/v2/pet 
+ status=200, reason=OK 
+ headers={'Date': 'Mon, 14 Dec 2026 18:15:16 GMT', 'Content-Type': 'application/json', 'Transfer-Encoding': 'chunked', 'Connection': 'keep-alive', 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'GET, POST, DELETE, PUT', 'Access-Control-Allow-Headers': 'Content-Type, api_key, Authorization', 'Server': 'Jetty(9.2.9.v20150224)'} 
+ body={"id":972115930,"category":{"id":1,"name":"Dogs"},"name":"Rex_M1GL","photoUrls":["https://example.com/rex.jpg"],"tags":[{"id":1,"name":"lab2-m1gl"}],"status":"available"} 
+ </msg>
+<msg time="2026-12-14T18:15:16.888353" level="INFO">C:\Users\pc\Desktop\EXAMEN-QUALITE-LOGICIELLE\.venv\Lib\site-packages\urllib3\connectionpool.py:1129: InsecureRequestWarning: Unverified HTTPS request is being made to host 'petstore.swagger.io'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+  warnings.warn(</msg>
+<msg time="2026-12-14T18:15:16.888633" level="INFO">${resp} = &lt;Response [200]&gt;</msg>
+<var>${resp}</var>
+<arg>${PETSTORE_ALIAS}</arg>
+<arg>/pet</arg>
+<arg>json=${payload}</arg>
+<arg>expected_status=${expected_status}</arg>
+<doc>Sends a POST request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2026-12-14T18:15:15.941444" elapsed="0.947229"/>
+</kw>
+<return>
+<value>${resp}</value>
+<status status="PASS" start="2026-12-14T18:15:16.888775" elapsed="0.000076"/>
+</return>
+<msg time="2026-12-14T18:15:16.889035" level="INFO">${create_resp} = &lt;Response [200]&gt;</msg>
+<var>${create_resp}</var>
+<arg>${create_payload}</arg>
+<arg>200</arg>
+<status status="PASS" start="2026-12-14T18:15:15.940893" elapsed="0.948180"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-12-14T18:15:16.890181" level="INFO">${created_body} = {'id': 972115930, 'category': {'id': 1, 'name': 'Dogs'}, 'name': 'Rex_M1GL', 'photoUrls': ['https://example.com/rex.jpg'], 'tags': [{'id': 1, 'name': 'lab2-m1gl'}], 'status': 'available'}</msg>
+<var>${created_body}</var>
+<arg>${create_resp.json()}</arg>
+<doc>Returns the given values which can then be assigned to a variable.</doc>
+<status status="PASS" start="2026-12-14T18:15:16.889471" elapsed="0.000765"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<arg>${created_body}[id]</arg>
+<arg>${pet_id}</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2026-12-14T18:15:16.890635" elapsed="0.000562"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${created_body}[name]</arg>
+<arg>Rex_M1GL</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2026-12-14T18:15:16.891708" elapsed="0.000582"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${created_body}[status]</arg>
+<arg>available</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2026-12-14T18:15:16.892734" elapsed="0.000825"/>
+</kw>
+<kw name="Get Pet" owner="petstore_keywords">
+<kw name="GET On Session" owner="RequestsLibrary">
+<msg time="2026-12-14T18:15:17.034653" level="INFO">GET Request : url=https://petstore.swagger.io/v2/pet/972115930 
+ path_url=/v2/pet/972115930 
+ headers={'User-Agent': 'python-requests/2.34.2', 'Accept-Encoding': 'gzip, deflate', 'Accept': 'application/json', 'Connection': 'keep-alive', 'Content-Type': 'application/json'} 
+ body=None 
+ </msg>
+<msg time="2026-12-14T18:15:17.034919" level="INFO">GET Response : url=https://petstore.swagger.io/v2/pet/972115930 
+ status=200, reason=OK 
+ headers={'Date': 'Mon, 14 Dec 2026 18:15:17 GMT', 'Content-Type': 'application/json', 'Transfer-Encoding': 'chunked', 'Connection': 'keep-alive', 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'GET, POST, DELETE, PUT', 'Access-Control-Allow-Headers': 'Content-Type, api_key, Authorization', 'Server': 'Jetty(9.2.9.v20150224)'} 
+ body={"id":972115930,"category":{"id":1,"name":"Dogs"},"name":"Rex_M1GL","photoUrls":["https://example.com/rex.jpg"],"tags":[{"id":1,"name":"lab2-m1gl"}],"status":"available"} 
+ </msg>
+<msg time="2026-12-14T18:15:17.035013" level="INFO">C:\Users\pc\Desktop\EXAMEN-QUALITE-LOGICIELLE\.venv\Lib\site-packages\urllib3\connectionpool.py:1129: InsecureRequestWarning: Unverified HTTPS request is being made to host 'petstore.swagger.io'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+  warnings.warn(</msg>
+<msg time="2026-12-14T18:15:17.035208" level="INFO">${resp} = &lt;Response [200]&gt;</msg>
+<var>${resp}</var>
+<arg>${PETSTORE_ALIAS}</arg>
+<arg>/pet/${pet_id}</arg>
+<arg>expected_status=${expected_status}</arg>
+<doc>Sends a GET request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2026-12-14T18:15:16.895288" elapsed="0.139950"/>
+</kw>
+<return>
+<value>${resp}</value>
+<status status="PASS" start="2026-12-14T18:15:17.035310" elapsed="0.000038"/>
+</return>
+<msg time="2026-12-14T18:15:17.035481" level="INFO">${get_resp} = &lt;Response [200]&gt;</msg>
+<var>${get_resp}</var>
+<arg>${pet_id}</arg>
+<arg>200</arg>
+<status status="PASS" start="2026-12-14T18:15:16.894375" elapsed="0.141134"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-12-14T18:15:17.036207" level="INFO">${fetched_body} = {'id': 972115930, 'category': {'id': 1, 'name': 'Dogs'}, 'name': 'Rex_M1GL', 'photoUrls': ['https://example.com/rex.jpg'], 'tags': [{'id': 1, 'name': 'lab2-m1gl'}], 'status': 'available'}</msg>
+<var>${fetched_body}</var>
+<arg>${get_resp.json()}</arg>
+<doc>Returns the given values which can then be assigned to a variable.</doc>
+<status status="PASS" start="2026-12-14T18:15:17.035730" elapsed="0.000508"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<arg>${fetched_body}[id]</arg>
+<arg>${pet_id}</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2026-12-14T18:15:17.036534" elapsed="0.000329"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${fetched_body}[name]</arg>
+<arg>Rex_M1GL</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2026-12-14T18:15:17.037092" elapsed="0.000293"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${fetched_body}[status]</arg>
+<arg>available</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2026-12-14T18:15:17.037618" elapsed="0.000294"/>
+</kw>
+<kw name="Build Pet Payload" owner="petstore_keywords">
+<kw name="Get File" owner="OperatingSystem">
+<msg time="2026-12-14T18:15:17.038632" level="INFO" html="true">Getting file '&lt;a href="file://C:\Users\pc\Desktop\EXAMEN-QUALITE-LOGICIELLE\lab2-petstore-api\data\pet_template.json"&gt;C:\Users\pc\Desktop\EXAMEN-QUALITE-LOGICIELLE\lab2-petstore-api\data\pet_template.json&lt;/a&gt;'.</msg>
+<msg time="2026-12-14T18:15:17.038987" level="INFO">${raw} = {
+  "id": 0,
+  "category": {
+    "id": 1,
+    "name": "Dogs"
+  },
+  "name": "Rex",
+  "photoUrls": [
+    "https://example.com/rex.jpg"
+  ],
+  "tags": [
+    {
+      "id": 1,
+      "name": "lab2-m1gl"
+  ...</msg>
+<var>${raw}</var>
+<arg>${PET_TEMPLATE_FILE}</arg>
+<doc>Returns the contents of a specified file.</doc>
+<status status="PASS" start="2026-12-14T18:15:17.038506" elapsed="0.000514"/>
+</kw>
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-12-14T18:15:17.039628" level="INFO">${payload} = {'id': 0, 'category': {'id': 1, 'name': 'Dogs'}, 'name': 'Rex', 'photoUrls': ['https://example.com/rex.jpg'], 'tags': [{'id': 1, 'name': 'lab2-m1gl'}], 'status': 'available'}</msg>
+<var>${payload}</var>
+<arg>json.loads('''${raw}''')</arg>
+<arg>modules=json</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-12-14T18:15:17.039195" elapsed="0.000464"/>
+</kw>
+<kw name="Set To Dictionary" owner="Collections">
+<arg>${payload}</arg>
+<arg>id=${pet_id}</arg>
+<arg>name=${name}</arg>
+<arg>status=${status}</arg>
+<doc>Adds the given `key_value_pairs` and/or `items` to the `dictionary`.</doc>
+<status status="PASS" start="2026-12-14T18:15:17.039799" elapsed="0.000265"/>
+</kw>
+<return>
+<value>${payload}</value>
+<status status="PASS" start="2026-12-14T18:15:17.040124" elapsed="0.000034"/>
+</return>
+<msg time="2026-12-14T18:15:17.040281" level="INFO">${update_payload} = {'id': 972115930, 'category': {'id': 1, 'name': 'Dogs'}, 'name': 'Rex_Updated', 'photoUrls': ['https://example.com/rex.jpg'], 'tags': [{'id': 1, 'name': 'lab2-m1gl'}], 'status': 'sold'}</msg>
+<var>${update_payload}</var>
+<arg>${pet_id}</arg>
+<arg>Rex_Updated</arg>
+<arg>sold</arg>
+<status status="PASS" start="2026-12-14T18:15:17.038146" elapsed="0.002163"/>
+</kw>
+<kw name="Update Pet" owner="petstore_keywords">
+<kw name="PUT On Session" owner="RequestsLibrary">
+<msg time="2026-12-14T18:15:17.183280" level="INFO">PUT Request : url=https://petstore.swagger.io/v2/pet 
+ path_url=/v2/pet 
+ headers={'User-Agent': 'python-requests/2.34.2', 'Accept-Encoding': 'gzip, deflate', 'Accept': 'application/json', 'Connection': 'keep-alive', 'Content-Type': 'application/json', 'Content-Length': '185'} 
+ body=b'{"id": 972115930, "category": {"id": 1, "name": "Dogs"}, "name": "Rex_Updated", "photoUrls": ["https://example.com/rex.jpg"], "tags": [{"id": 1, "name": "lab2-m1gl"}], "status": "sold"}' 
+ </msg>
+<msg time="2026-12-14T18:15:17.183405" level="INFO">PUT Response : url=https://petstore.swagger.io/v2/pet 
+ status=200, reason=OK 
+ headers={'Date': 'Mon, 14 Dec 2026 18:15:17 GMT', 'Content-Type': 'application/json', 'Transfer-Encoding': 'chunked', 'Connection': 'keep-alive', 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'GET, POST, DELETE, PUT', 'Access-Control-Allow-Headers': 'Content-Type, api_key, Authorization', 'Server': 'Jetty(9.2.9.v20150224)'} 
+ body={"id":972115930,"category":{"id":1,"name":"Dogs"},"name":"Rex_Updated","photoUrls":["https://example.com/rex.jpg"],"tags":[{"id":1,"name":"lab2-m1gl"}],"status":"sold"} 
+ </msg>
+<msg time="2026-12-14T18:15:17.183487" level="INFO">C:\Users\pc\Desktop\EXAMEN-QUALITE-LOGICIELLE\.venv\Lib\site-packages\urllib3\connectionpool.py:1129: InsecureRequestWarning: Unverified HTTPS request is being made to host 'petstore.swagger.io'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+  warnings.warn(</msg>
+<msg time="2026-12-14T18:15:17.183725" level="INFO">${resp} = &lt;Response [200]&gt;</msg>
+<var>${resp}</var>
+<arg>${PETSTORE_ALIAS}</arg>
+<arg>/pet</arg>
+<arg>json=${payload}</arg>
+<arg>expected_status=${expected_status}</arg>
+<doc>Sends a PUT request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2026-12-14T18:15:17.041272" elapsed="0.142488"/>
+</kw>
+<return>
+<value>${resp}</value>
+<status status="PASS" start="2026-12-14T18:15:17.183841" elapsed="0.000063"/>
+</return>
+<msg time="2026-12-14T18:15:17.184075" level="INFO">${update_resp} = &lt;Response [200]&gt;</msg>
+<var>${update_resp}</var>
+<arg>${update_payload}</arg>
+<arg>200</arg>
+<status status="PASS" start="2026-12-14T18:15:17.040611" elapsed="0.143500"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-12-14T18:15:17.184933" level="INFO">${updated_body} = {'id': 972115930, 'category': {'id': 1, 'name': 'Dogs'}, 'name': 'Rex_Updated', 'photoUrls': ['https://example.com/rex.jpg'], 'tags': [{'id': 1, 'name': 'lab2-m1gl'}], 'status': 'sold'}</msg>
+<var>${updated_body}</var>
+<arg>${update_resp.json()}</arg>
+<doc>Returns the given values which can then be assigned to a variable.</doc>
+<status status="PASS" start="2026-12-14T18:15:17.184428" elapsed="0.000689"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${updated_body}[name]</arg>
+<arg>Rex_Updated</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2026-12-14T18:15:17.185460" elapsed="0.000359"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${updated_body}[status]</arg>
+<arg>sold</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2026-12-14T18:15:17.186103" elapsed="0.000334"/>
+</kw>
+<kw name="Get Pet" owner="petstore_keywords">
+<kw name="GET On Session" owner="RequestsLibrary">
+<msg time="2026-12-14T18:15:17.328474" level="INFO">GET Request : url=https://petstore.swagger.io/v2/pet/972115930 
+ path_url=/v2/pet/972115930 
+ headers={'User-Agent': 'python-requests/2.34.2', 'Accept-Encoding': 'gzip, deflate', 'Accept': 'application/json', 'Connection': 'keep-alive', 'Content-Type': 'application/json'} 
+ body=None 
+ </msg>
+<msg time="2026-12-14T18:15:17.328896" level="INFO">GET Response : url=https://petstore.swagger.io/v2/pet/972115930 
+ status=200, reason=OK 
+ headers={'Date': 'Mon, 14 Dec 2026 18:15:17 GMT', 'Content-Type': 'application/json', 'Transfer-Encoding': 'chunked', 'Connection': 'keep-alive', 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'GET, POST, DELETE, PUT', 'Access-Control-Allow-Headers': 'Content-Type, api_key, Authorization', 'Server': 'Jetty(9.2.9.v20150224)'} 
+ body={"id":972115930,"category":{"id":1,"name":"Dogs"},"name":"Rex_Updated","photoUrls":["https://example.com/rex.jpg"],"tags":[{"id":1,"name":"lab2-m1gl"}],"status":"sold"} 
+ </msg>
+<msg time="2026-12-14T18:15:17.329202" level="INFO">C:\Users\pc\Desktop\EXAMEN-QUALITE-LOGICIELLE\.venv\Lib\site-packages\urllib3\connectionpool.py:1129: InsecureRequestWarning: Unverified HTTPS request is being made to host 'petstore.swagger.io'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+  warnings.warn(</msg>
+<msg time="2026-12-14T18:15:17.330018" level="INFO">${resp} = &lt;Response [200]&gt;</msg>
+<var>${resp}</var>
+<arg>${PETSTORE_ALIAS}</arg>
+<arg>/pet/${pet_id}</arg>
+<arg>expected_status=${expected_status}</arg>
+<doc>Sends a GET request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2026-12-14T18:15:17.187341" elapsed="0.142812"/>
+</kw>
+<return>
+<value>${resp}</value>
+<status status="PASS" start="2026-12-14T18:15:17.330434" elapsed="0.000146"/>
+</return>
+<msg time="2026-12-14T18:15:17.331124" level="INFO">${verify_update_resp} = &lt;Response [200]&gt;</msg>
+<var>${verify_update_resp}</var>
+<arg>${pet_id}</arg>
+<arg>200</arg>
+<status status="PASS" start="2026-12-14T18:15:17.186922" elapsed="0.144325"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-12-14T18:15:17.334024" level="INFO">${verified_body} = {'id': 972115930, 'category': {'id': 1, 'name': 'Dogs'}, 'name': 'Rex_Updated', 'photoUrls': ['https://example.com/rex.jpg'], 'tags': [{'id': 1, 'name': 'lab2-m1gl'}], 'status': 'sold'}</msg>
+<var>${verified_body}</var>
+<arg>${verify_update_resp.json()}</arg>
+<doc>Returns the given values which can then be assigned to a variable.</doc>
+<status status="PASS" start="2026-12-14T18:15:17.332218" elapsed="0.001943"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${verified_body}[name]</arg>
+<arg>Rex_Updated</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2026-12-14T18:15:17.335216" elapsed="0.001383"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${verified_body}[status]</arg>
+<arg>sold</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2026-12-14T18:15:17.338094" elapsed="0.001688"/>
+</kw>
+<kw name="Delete Pet" owner="petstore_keywords">
+<kw name="DELETE On Session" owner="RequestsLibrary">
+<msg time="2026-12-14T18:15:17.486949" level="INFO">DELETE Request : url=https://petstore.swagger.io/v2/pet/972115930 
+ path_url=/v2/pet/972115930 
+ headers={'User-Agent': 'python-requests/2.34.2', 'Accept-Encoding': 'gzip, deflate', 'Accept': 'application/json', 'Connection': 'keep-alive', 'Content-Type': 'application/json', 'Content-Length': '0'} 
+ body=None 
+ </msg>
+<msg time="2026-12-14T18:15:17.487101" level="INFO">DELETE Response : url=https://petstore.swagger.io/v2/pet/972115930 
+ status=200, reason=OK 
+ headers={'Date': 'Mon, 14 Dec 2026 18:15:17 GMT', 'Content-Type': 'application/json', 'Transfer-Encoding': 'chunked', 'Connection': 'keep-alive', 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'GET, POST, DELETE, PUT', 'Access-Control-Allow-Headers': 'Content-Type, api_key, Authorization', 'Server': 'Jetty(9.2.9.v20150224)'} 
+ body={"code":200,"type":"unknown","message":"972115930"} 
+ </msg>
+<msg time="2026-12-14T18:15:17.487222" level="INFO">C:\Users\pc\Desktop\EXAMEN-QUALITE-LOGICIELLE\.venv\Lib\site-packages\urllib3\connectionpool.py:1129: InsecureRequestWarning: Unverified HTTPS request is being made to host 'petstore.swagger.io'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+  warnings.warn(</msg>
+<msg time="2026-12-14T18:15:17.487613" level="INFO">${resp} = &lt;Response [200]&gt;</msg>
+<var>${resp}</var>
+<arg>${PETSTORE_ALIAS}</arg>
+<arg>/pet/${pet_id}</arg>
+<arg>expected_status=${expected_status}</arg>
+<doc>Sends a DELETE request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2026-12-14T18:15:17.344328" elapsed="0.143353"/>
+</kw>
+<return>
+<value>${resp}</value>
+<status status="PASS" start="2026-12-14T18:15:17.487834" elapsed="0.000072"/>
+</return>
+<arg>${pet_id}</arg>
+<arg>200</arg>
+<status status="PASS" start="2026-12-14T18:15:17.341437" elapsed="0.146652"/>
+</kw>
+<kw name="Get Pet" owner="petstore_keywords">
+<kw name="GET On Session" owner="RequestsLibrary">
+<msg time="2026-12-14T18:15:17.629897" level="INFO">GET Request : url=https://petstore.swagger.io/v2/pet/972115930 
+ path_url=/v2/pet/972115930 
+ headers={'User-Agent': 'python-requests/2.34.2', 'Accept-Encoding': 'gzip, deflate', 'Accept': 'application/json', 'Connection': 'keep-alive', 'Content-Type': 'application/json'} 
+ body=None 
+ </msg>
+<msg time="2026-12-14T18:15:17.630216" level="INFO">GET Response : url=https://petstore.swagger.io/v2/pet/972115930 
+ status=404, reason=Not Found 
+ headers={'Date': 'Mon, 14 Dec 2026 18:15:17 GMT', 'Content-Type': 'application/json', 'Transfer-Encoding': 'chunked', 'Connection': 'keep-alive', 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'GET, POST, DELETE, PUT', 'Access-Control-Allow-Headers': 'Content-Type, api_key, Authorization', 'Server': 'Jetty(9.2.9.v20150224)'} 
+ body={"code":1,"type":"error","message":"Pet not found"} 
+ </msg>
+<msg time="2026-12-14T18:15:17.630473" level="INFO">C:\Users\pc\Desktop\EXAMEN-QUALITE-LOGICIELLE\.venv\Lib\site-packages\urllib3\connectionpool.py:1129: InsecureRequestWarning: Unverified HTTPS request is being made to host 'petstore.swagger.io'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+  warnings.warn(</msg>
+<msg time="2026-12-14T18:15:17.631206" level="INFO">${resp} = &lt;Response [404]&gt;</msg>
+<var>${resp}</var>
+<arg>${PETSTORE_ALIAS}</arg>
+<arg>/pet/${pet_id}</arg>
+<arg>expected_status=${expected_status}</arg>
+<doc>Sends a GET request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2026-12-14T18:15:17.489301" elapsed="0.142058"/>
+</kw>
+<return>
+<value>${resp}</value>
+<status status="PASS" start="2026-12-14T18:15:17.631631" elapsed="0.000143"/>
+</return>
+<msg time="2026-12-14T18:15:17.632349" level="INFO">${after_del_resp} = &lt;Response [404]&gt;</msg>
+<var>${after_del_resp}</var>
+<arg>${pet_id}</arg>
+<arg>404</arg>
+<status status="PASS" start="2026-12-14T18:15:17.488642" elapsed="0.143829"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-12-14T18:15:17.636958" level="INFO">${after_del_text} = {"code":1,"type":"error","message":"Pet not found"}</msg>
+<var>${after_del_text}</var>
+<arg>${after_del_resp.text}</arg>
+<doc>Returns the given values which can then be assigned to a variable.</doc>
+<status status="PASS" start="2026-12-14T18:15:17.633591" elapsed="0.003499"/>
+</kw>
+<kw name="Should Contain" owner="BuiltIn">
+<arg>${after_del_text}</arg>
+<arg>Pet not found</arg>
+<doc>Fails if the `container` does not contain the `item` one or more times.</doc>
+<status status="PASS" start="2026-12-14T18:15:17.638059" elapsed="0.002666"/>
+</kw>
+<kw name="Cleanup Pet If Exists" owner="petstore_keywords" type="TEARDOWN">
+<kw name="Run Keyword And Ignore Error" owner="BuiltIn">
+<kw name="DELETE On Session" owner="RequestsLibrary">
+<msg time="2026-12-14T18:15:17.791508" level="INFO">DELETE Request : url=https://petstore.swagger.io/v2/pet/972115930 
+ path_url=/v2/pet/972115930 
+ headers={'User-Agent': 'python-requests/2.34.2', 'Accept-Encoding': 'gzip, deflate', 'Accept': 'application/json', 'Connection': 'keep-alive', 'Content-Type': 'application/json', 'Content-Length': '0'} 
+ body=None 
+ </msg>
+<msg time="2026-12-14T18:15:17.791855" level="INFO">DELETE Response : url=https://petstore.swagger.io/v2/pet/972115930 
+ status=404, reason=Not Found 
+ headers={'Date': 'Mon, 14 Dec 2026 18:15:17 GMT', 'Content-Length': '0', 'Connection': 'keep-alive', 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'GET, POST, DELETE, PUT', 'Access-Control-Allow-Headers': 'Content-Type, api_key, Authorization', 'Server': 'Jetty(9.2.9.v20150224)'} 
+ body=None 
+ </msg>
+<msg time="2026-12-14T18:15:17.792120" level="INFO">C:\Users\pc\Desktop\EXAMEN-QUALITE-LOGICIELLE\.venv\Lib\site-packages\urllib3\connectionpool.py:1129: InsecureRequestWarning: Unverified HTTPS request is being made to host 'petstore.swagger.io'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+  warnings.warn(</msg>
+<arg>${PETSTORE_ALIAS}</arg>
+<arg>/pet/${pet_id}</arg>
+<arg>expected_status=any</arg>
+<doc>Sends a DELETE request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2026-12-14T18:15:17.648403" elapsed="0.144330"/>
+</kw>
+<arg>DELETE On Session</arg>
+<arg>${PETSTORE_ALIAS}</arg>
+<arg>/pet/${pet_id}</arg>
+<arg>expected_status=any</arg>
+<doc>Runs the given keyword with the given arguments and ignores possible errorw.</doc>
+<status status="PASS" start="2026-12-14T18:15:17.646073" elapsed="0.147095"/>
+</kw>
+<arg>${pet_id}</arg>
+<status status="PASS" start="2026-12-14T18:15:17.644350" elapsed="0.149231"/>
+</kw>
+<tag>api</tag>
+<tag>crud</tag>
+<tag>smoke</tag>
+<status status="PASS" start="2026-12-14T18:15:15.929605" elapsed="1.864549"/>
+</test>
+<test id="s1-t2" name="Étape 2A - Cas négatif : ID inexistant" line="48">
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-12-14T18:15:17.800709" level="INFO">${missing_id} = 999999888777</msg>
+<var>${missing_id}</var>
+<arg>999999888777</arg>
+<doc>Returns the given values which can then be assigned to a variable.</doc>
+<status status="PASS" start="2026-12-14T18:15:17.799156" elapsed="0.001700"/>
+</kw>
+<kw name="Get Pet" owner="petstore_keywords">
+<kw name="GET On Session" owner="RequestsLibrary">
+<msg time="2026-12-14T18:15:17.948537" level="INFO">GET Request : url=https://petstore.swagger.io/v2/pet/999999888777 
+ path_url=/v2/pet/999999888777 
+ headers={'User-Agent': 'python-requests/2.34.2', 'Accept-Encoding': 'gzip, deflate', 'Accept': 'application/json', 'Connection': 'keep-alive', 'Content-Type': 'application/json'} 
+ body=None 
+ </msg>
+<msg time="2026-12-14T18:15:17.948913" level="INFO">GET Response : url=https://petstore.swagger.io/v2/pet/999999888777 
+ status=404, reason=Not Found 
+ headers={'Date': 'Mon, 14 Dec 2026 18:15:17 GMT', 'Content-Type': 'application/json', 'Transfer-Encoding': 'chunked', 'Connection': 'keep-alive', 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'GET, POST, DELETE, PUT', 'Access-Control-Allow-Headers': 'Content-Type, api_key, Authorization', 'Server': 'Jetty(9.2.9.v20150224)'} 
+ body={"code":1,"type":"error","message":"Pet not found"} 
+ </msg>
+<msg time="2026-12-14T18:15:17.949212" level="INFO">C:\Users\pc\Desktop\EXAMEN-QUALITE-LOGICIELLE\.venv\Lib\site-packages\urllib3\connectionpool.py:1129: InsecureRequestWarning: Unverified HTTPS request is being made to host 'petstore.swagger.io'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+  warnings.warn(</msg>
+<msg time="2026-12-14T18:15:17.949951" level="INFO">${resp} = &lt;Response [404]&gt;</msg>
+<var>${resp}</var>
+<arg>${PETSTORE_ALIAS}</arg>
+<arg>/pet/${pet_id}</arg>
+<arg>expected_status=${expected_status}</arg>
+<doc>Sends a GET request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2026-12-14T18:15:17.804165" elapsed="0.145918"/>
+</kw>
+<return>
+<value>${resp}</value>
+<status status="PASS" start="2026-12-14T18:15:17.950345" elapsed="0.000153"/>
+</return>
+<msg time="2026-12-14T18:15:17.951064" level="INFO">${resp} = &lt;Response [404]&gt;</msg>
+<var>${resp}</var>
+<arg>${missing_id}</arg>
+<arg>expected_status=any</arg>
+<status status="PASS" start="2026-12-14T18:15:17.802506" elapsed="0.148672"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-12-14T18:15:17.954267" level="INFO">Contrat Swagger attendu: 404 | Code obtenu: 404 | Corps: {"code":1,"type":"error","message":"Pet not found"}</msg>
+<arg>Contrat Swagger attendu: 404 | Code obtenu: ${resp.status_code} | Corps: ${resp.text}</arg>
+<arg>console=yes</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-12-14T18:15:17.952277" elapsed="0.002535"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2026-12-14T18:15:17.958136" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${resp.status_code}</arg>
+<arg>404</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2026-12-14T18:15:17.955683" elapsed="0.002806"/>
+</kw>
+<tag>api</tag>
+<tag>negative</tag>
+<status status="PASS" start="2026-12-14T18:15:17.796925" elapsed="0.162573"/>
+</test>
+<test id="s1-t3" name="Étape 2B - Cas négatif : ID non numérique" line="55">
+<kw name="Get Pet" owner="petstore_keywords">
+<kw name="GET On Session" owner="RequestsLibrary">
+<msg time="2026-12-14T18:15:18.109809" level="INFO">GET Request : url=https://petstore.swagger.io/v2/pet/abc-non-numerique 
+ path_url=/v2/pet/abc-non-numerique 
+ headers={'User-Agent': 'python-requests/2.34.2', 'Accept-Encoding': 'gzip, deflate', 'Accept': 'application/json', 'Connection': 'keep-alive', 'Content-Type': 'application/json'} 
+ body=None 
+ </msg>
+<msg time="2026-12-14T18:15:18.110125" level="INFO">GET Response : url=https://petstore.swagger.io/v2/pet/abc-non-numerique 
+ status=404, reason=Not Found 
+ headers={'Date': 'Mon, 14 Dec 2026 18:15:18 GMT', 'Content-Type': 'application/json', 'Transfer-Encoding': 'chunked', 'Connection': 'keep-alive', 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'GET, POST, DELETE, PUT', 'Access-Control-Allow-Headers': 'Content-Type, api_key, Authorization', 'Server': 'Jetty(9.2.9.v20150224)'} 
+ body={"code":404,"type":"unknown","message":"java.lang.NumberFormatException: For input string: \"abc-non-numerique\""} 
+ </msg>
+<msg time="2026-12-14T18:15:18.110383" level="INFO">C:\Users\pc\Desktop\EXAMEN-QUALITE-LOGICIELLE\.venv\Lib\site-packages\urllib3\connectionpool.py:1129: InsecureRequestWarning: Unverified HTTPS request is being made to host 'petstore.swagger.io'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+  warnings.warn(</msg>
+<msg time="2026-12-14T18:15:18.111263" level="INFO">${resp} = &lt;Response [404]&gt;</msg>
+<var>${resp}</var>
+<arg>${PETSTORE_ALIAS}</arg>
+<arg>/pet/${pet_id}</arg>
+<arg>expected_status=${expected_status}</arg>
+<doc>Sends a GET request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2026-12-14T18:15:17.965864" elapsed="0.145988"/>
+</kw>
+<return>
+<value>${resp}</value>
+<status status="PASS" start="2026-12-14T18:15:18.112476" elapsed="0.000162"/>
+</return>
+<msg time="2026-12-14T18:15:18.113228" level="INFO">${resp} = &lt;Response [404]&gt;</msg>
+<var>${resp}</var>
+<arg>abc-non-numerique</arg>
+<arg>expected_status=any</arg>
+<status status="PASS" start="2026-12-14T18:15:17.964234" elapsed="0.149122"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-12-14T18:15:18.116532" level="INFO">Contrat Swagger attendu: 400 | Code obtenu: 404 | Corps: {"code":404,"type":"unknown","message":"java.lang.NumberFormatException: For input string: \"abc-non-numerique\""}</msg>
+<arg>Contrat Swagger attendu: 400 | Code obtenu: ${resp.status_code} | Corps: ${resp.text}</arg>
+<arg>console=yes</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-12-14T18:15:18.114544" elapsed="0.002552"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2026-12-14T18:15:18.119641" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<msg time="2026-12-14T18:15:18.120208" level="FAIL">404 != 400</msg>
+<arg>${resp.status_code}</arg>
+<arg>400</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="FAIL" start="2026-12-14T18:15:18.117980" elapsed="0.002819">404 != 400</status>
+</kw>
+<tag>api</tag>
+<tag>negative</tag>
+<status status="FAIL" start="2026-12-14T18:15:17.961914" elapsed="0.160081">404 != 400</status>
+</test>
+<test id="s1-t4" name="Étape 2C - Cas négatif : JSON malformé sur POST /pet" line="61">
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-12-14T18:15:18.130899" level="INFO">${bad_json} = {"id": "pas_un_entier", "name": "BrokenJson"</msg>
+<var>${bad_json}</var>
+<arg>{"id": "pas_un_entier", "name": "BrokenJson"</arg>
+<doc>Returns the given values which can then be assigned to a variable.</doc>
+<status status="PASS" start="2026-12-14T18:15:18.128645" elapsed="0.002527"/>
+</kw>
+<kw name="POST On Session" owner="RequestsLibrary">
+<msg time="2026-12-14T18:15:18.275293" level="INFO">POST Request : url=https://petstore.swagger.io/v2/pet 
+ path_url=/v2/pet 
+ headers={'User-Agent': 'python-requests/2.34.2', 'Accept-Encoding': 'gzip, deflate', 'Accept': 'application/json', 'Connection': 'keep-alive', 'Content-Type': 'application/json', 'Content-Length': '44'} 
+ body={"id": "pas_un_entier", "name": "BrokenJson" 
+ </msg>
+<msg time="2026-12-14T18:15:18.275488" level="INFO">POST Response : url=https://petstore.swagger.io/v2/pet 
+ status=500, reason=Server Error 
+ headers={'Date': 'Mon, 14 Dec 2026 18:15:18 GMT', 'Content-Type': 'application/json', 'Transfer-Encoding': 'chunked', 'Connection': 'keep-alive', 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'GET, POST, DELETE, PUT', 'Access-Control-Allow-Headers': 'Content-Type, api_key, Authorization', 'Server': 'Jetty(9.2.9.v20150224)'} 
+ body={"code":500,"type":"unknown","message":"something bad happened"} 
+ </msg>
+<msg time="2026-12-14T18:15:18.275676" level="INFO">C:\Users\pc\Desktop\EXAMEN-QUALITE-LOGICIELLE\.venv\Lib\site-packages\urllib3\connectionpool.py:1129: InsecureRequestWarning: Unverified HTTPS request is being made to host 'petstore.swagger.io'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+  warnings.warn(</msg>
+<msg time="2026-12-14T18:15:18.276360" level="INFO">${resp} = &lt;Response [500]&gt;</msg>
+<var>${resp}</var>
+<arg>${PETSTORE_ALIAS}</arg>
+<arg>/pet</arg>
+<arg>data=${bad_json}</arg>
+<arg>expected_status=any</arg>
+<doc>Sends a POST request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2026-12-14T18:15:18.132676" elapsed="0.143784"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-12-14T18:15:18.278666" level="INFO">Contrat Swagger attendu: 400/405/500 | Code obtenu: 500 | Corps: {"code":500,"type":"unknown","message":"something bad happened"}</msg>
+<arg>Contrat Swagger attendu: 400/405/500 | Code obtenu: ${resp.status_code} | Corps: ${resp.text}</arg>
+<arg>console=yes</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-12-14T18:15:18.277235" elapsed="0.001819"/>
+</kw>
+<kw name="Should Be True" owner="BuiltIn">
+<arg>${resp.status_code} &gt;= 400</arg>
+<doc>Fails if the given condition is not true.</doc>
+<status status="PASS" start="2026-12-14T18:15:18.280063" elapsed="0.001798"/>
+</kw>
+<tag>api</tag>
+<tag>negative</tag>
+<status status="PASS" start="2026-12-14T18:15:18.124906" elapsed="0.157566"/>
+</test>
+<test id="s1-t5" name="Étape 2D - Cas négatif : Statut invalide sur GET /pet/findByStatus" line="68">
+<kw name="Find Pets By Status" owner="petstore_keywords">
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2026-12-14T18:15:18.288785" level="INFO">&amp;{params} = { status=statut_invalide_xyz }</msg>
+<var>&amp;{params}</var>
+<arg>status=${status}</arg>
+<doc>Creates and returns a dictionary based on the given `items`.</doc>
+<status status="PASS" start="2026-12-14T18:15:18.287329" elapsed="0.001571"/>
+</kw>
+<kw name="GET On Session" owner="RequestsLibrary">
+<msg time="2026-12-14T18:15:18.434479" level="INFO">GET Request : url=https://petstore.swagger.io/v2/pet/findByStatus?status=statut_invalide_xyz 
+ path_url=/v2/pet/findByStatus?status=statut_invalide_xyz 
+ headers={'User-Agent': 'python-requests/2.34.2', 'Accept-Encoding': 'gzip, deflate', 'Accept': 'application/json', 'Connection': 'keep-alive', 'Content-Type': 'application/json'} 
+ body=None 
+ </msg>
+<msg time="2026-12-14T18:15:18.434792" level="INFO">GET Response : url=https://petstore.swagger.io/v2/pet/findByStatus?status=statut_invalide_xyz 
+ status=200, reason=OK 
+ headers={'Date': 'Mon, 14 Dec 2026 18:15:18 GMT', 'Content-Type': 'application/json', 'Transfer-Encoding': 'chunked', 'Connection': 'keep-alive', 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'GET, POST, DELETE, PUT', 'Access-Control-Allow-Headers': 'Content-Type, api_key, Authorization', 'Server': 'Jetty(9.2.9.v20150224)'} 
+ body=[] 
+ </msg>
+<msg time="2026-12-14T18:15:18.435054" level="INFO">C:\Users\pc\Desktop\EXAMEN-QUALITE-LOGICIELLE\.venv\Lib\site-packages\urllib3\connectionpool.py:1129: InsecureRequestWarning: Unverified HTTPS request is being made to host 'petstore.swagger.io'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+  warnings.warn(</msg>
+<msg time="2026-12-14T18:15:18.435970" level="INFO">${resp} = &lt;Response [200]&gt;</msg>
+<var>${resp}</var>
+<arg>${PETSTORE_ALIAS}</arg>
+<arg>/pet/findByStatus</arg>
+<arg>params=${params}</arg>
+<arg>expected_status=${expected_status}</arg>
+<doc>Sends a GET request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2026-12-14T18:15:18.289481" elapsed="0.146645"/>
+</kw>
+<return>
+<value>${resp}</value>
+<status status="PASS" start="2026-12-14T18:15:18.436455" elapsed="0.000155"/>
+</return>
+<msg time="2026-12-14T18:15:18.437144" level="INFO">${resp} = &lt;Response [200]&gt;</msg>
+<var>${resp}</var>
+<arg>statut_invalide_xyz</arg>
+<arg>expected_status=any</arg>
+<status status="PASS" start="2026-12-14T18:15:18.286032" elapsed="0.151286"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-12-14T18:15:18.440753" level="INFO">Contrat Swagger attendu: 400 | Code obtenu: 200 | Corps: []</msg>
+<arg>Contrat Swagger attendu: 400 | Code obtenu: ${resp.status_code} | Corps: ${resp.text}</arg>
+<arg>console=yes</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-12-14T18:15:18.438543" elapsed="0.003032"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2026-12-14T18:15:18.446148" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<msg time="2026-12-14T18:15:18.446875" level="FAIL">200 != 400</msg>
+<arg>${resp.status_code}</arg>
+<arg>400</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="FAIL" start="2026-12-14T18:15:18.443169" elapsed="0.004351">200 != 400</status>
+</kw>
+<tag>api</tag>
+<tag>negative</tag>
+<status status="FAIL" start="2026-12-14T18:15:18.284226" elapsed="0.164957">200 != 400</status>
+</test>
+<test id="s1-t6" name="Étape 2E - Cas négatif : Suppression d'un animal déjà supprimé" line="74">
+<kw name="Generate Unique Pet Id" owner="petstore_keywords">
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-12-14T18:15:18.459516" level="INFO">${timestamp} = 972118459</msg>
+<var>${timestamp}</var>
+<arg>int(__import__('time').time() * 1000) % 900000000 + 100000000</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-12-14T18:15:18.456497" elapsed="0.003188"/>
+</kw>
+<return>
+<value>${timestamp}</value>
+<status status="PASS" start="2026-12-14T18:15:18.459998" elapsed="0.000182"/>
+</return>
+<msg time="2026-12-14T18:15:18.461112" level="INFO">${pet_id} = 972118459</msg>
+<var>${pet_id}</var>
+<status status="PASS" start="2026-12-14T18:15:18.454885" elapsed="0.006415"/>
+</kw>
+<kw name="Build Pet Payload" owner="petstore_keywords">
+<kw name="Get File" owner="OperatingSystem">
+<msg time="2026-12-14T18:15:18.465621" level="INFO" html="true">Getting file '&lt;a href="file://C:\Users\pc\Desktop\EXAMEN-QUALITE-LOGICIELLE\lab2-petstore-api\data\pet_template.json"&gt;C:\Users\pc\Desktop\EXAMEN-QUALITE-LOGICIELLE\lab2-petstore-api\data\pet_template.json&lt;/a&gt;'.</msg>
+<msg time="2026-12-14T18:15:18.467374" level="INFO">${raw} = {
+  "id": 0,
+  "category": {
+    "id": 1,
+    "name": "Dogs"
+  },
+  "name": "Rex",
+  "photoUrls": [
+    "https://example.com/rex.jpg"
+  ],
+  "tags": [
+    {
+      "id": 1,
+      "name": "lab2-m1gl"
+  ...</msg>
+<var>${raw}</var>
+<arg>${PET_TEMPLATE_FILE}</arg>
+<doc>Returns the contents of a specified file.</doc>
+<status status="PASS" start="2026-12-14T18:15:18.464922" elapsed="0.002690"/>
+</kw>
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-12-14T18:15:18.469980" level="INFO">${payload} = {'id': 0, 'category': {'id': 1, 'name': 'Dogs'}, 'name': 'Rex', 'photoUrls': ['https://example.com/rex.jpg'], 'tags': [{'id': 1, 'name': 'lab2-m1gl'}], 'status': 'available'}</msg>
+<var>${payload}</var>
+<arg>json.loads('''${raw}''')</arg>
+<arg>modules=json</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-12-14T18:15:18.468355" elapsed="0.001719"/>
+</kw>
+<kw name="Set To Dictionary" owner="Collections">
+<arg>${payload}</arg>
+<arg>id=${pet_id}</arg>
+<arg>name=${name}</arg>
+<arg>status=${status}</arg>
+<doc>Adds the given `key_value_pairs` and/or `items` to the `dictionary`.</doc>
+<status status="PASS" start="2026-12-14T18:15:18.470489" elapsed="0.000688"/>
+</kw>
+<return>
+<value>${payload}</value>
+<status status="PASS" start="2026-12-14T18:15:18.471345" elapsed="0.000101"/>
+</return>
+<msg time="2026-12-14T18:15:18.471940" level="INFO">${payload} = {'id': 972118459, 'category': {'id': 1, 'name': 'Dogs'}, 'name': 'ToDeleteTwice', 'photoUrls': ['https://example.com/rex.jpg'], 'tags': [{'id': 1, 'name': 'lab2-m1gl'}], 'status': 'available'}</msg>
+<var>${payload}</var>
+<arg>${pet_id}</arg>
+<arg>ToDeleteTwice</arg>
+<arg>available</arg>
+<status status="PASS" start="2026-12-14T18:15:18.463087" elapsed="0.008945"/>
+</kw>
+<kw name="Create Pet" owner="petstore_keywords">
+<kw name="POST On Session" owner="RequestsLibrary">
+<msg time="2026-12-14T18:15:18.615626" level="INFO">POST Request : url=https://petstore.swagger.io/v2/pet 
+ path_url=/v2/pet 
+ headers={'User-Agent': 'python-requests/2.34.2', 'Accept-Encoding': 'gzip, deflate', 'Accept': 'application/json', 'Connection': 'keep-alive', 'Content-Type': 'application/json', 'Content-Length': '192'} 
+ body=b'{"id": 972118459, "category": {"id": 1, "name": "Dogs"}, "name": "ToDeleteTwice", "photoUrls": ["https://example.com/rex.jpg"], "tags": [{"id": 1, "name": "lab2-m1gl"}], "status": "available"}' 
+ </msg>
+<msg time="2026-12-14T18:15:18.615940" level="INFO">POST Response : url=https://petstore.swagger.io/v2/pet 
+ status=200, reason=OK 
+ headers={'Date': 'Mon, 14 Dec 2026 18:15:18 GMT', 'Content-Type': 'application/json', 'Transfer-Encoding': 'chunked', 'Connection': 'keep-alive', 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'GET, POST, DELETE, PUT', 'Access-Control-Allow-Headers': 'Content-Type, api_key, Authorization', 'Server': 'Jetty(9.2.9.v20150224)'} 
+ body={"id":972118459,"category":{"id":1,"name":"Dogs"},"name":"ToDeleteTwice","photoUrls":["https://example.com/rex.jpg"],"tags":[{"id":1,"name":"lab2-m1gl"}],"status":"available"} 
+ </msg>
+<msg time="2026-12-14T18:15:18.616196" level="INFO">C:\Users\pc\Desktop\EXAMEN-QUALITE-LOGICIELLE\.venv\Lib\site-packages\urllib3\connectionpool.py:1129: InsecureRequestWarning: Unverified HTTPS request is being made to host 'petstore.swagger.io'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+  warnings.warn(</msg>
+<msg time="2026-12-14T18:15:18.617064" level="INFO">${resp} = &lt;Response [200]&gt;</msg>
+<var>${resp}</var>
+<arg>${PETSTORE_ALIAS}</arg>
+<arg>/pet</arg>
+<arg>json=${payload}</arg>
+<arg>expected_status=${expected_status}</arg>
+<doc>Sends a POST request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2026-12-14T18:15:18.474333" elapsed="0.142883"/>
+</kw>
+<return>
+<value>${resp}</value>
+<status status="PASS" start="2026-12-14T18:15:18.617506" elapsed="0.000145"/>
+</return>
+<arg>${payload}</arg>
+<arg>200</arg>
+<status status="PASS" start="2026-12-14T18:15:18.473079" elapsed="0.144969"/>
+</kw>
+<kw name="Delete Pet" owner="petstore_keywords">
+<kw name="DELETE On Session" owner="RequestsLibrary">
+<msg time="2026-12-14T18:15:18.763544" level="INFO">DELETE Request : url=https://petstore.swagger.io/v2/pet/972118459 
+ path_url=/v2/pet/972118459 
+ headers={'User-Agent': 'python-requests/2.34.2', 'Accept-Encoding': 'gzip, deflate', 'Accept': 'application/json', 'Connection': 'keep-alive', 'Content-Type': 'application/json', 'Content-Length': '0'} 
+ body=None 
+ </msg>
+<msg time="2026-12-14T18:15:18.763908" level="INFO">DELETE Response : url=https://petstore.swagger.io/v2/pet/972118459 
+ status=200, reason=OK 
+ headers={'Date': 'Mon, 14 Dec 2026 18:15:18 GMT', 'Content-Type': 'application/json', 'Transfer-Encoding': 'chunked', 'Connection': 'keep-alive', 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'GET, POST, DELETE, PUT', 'Access-Control-Allow-Headers': 'Content-Type, api_key, Authorization', 'Server': 'Jetty(9.2.9.v20150224)'} 
+ body={"code":200,"type":"unknown","message":"972118459"} 
+ </msg>
+<msg time="2026-12-14T18:15:18.764165" level="INFO">C:\Users\pc\Desktop\EXAMEN-QUALITE-LOGICIELLE\.venv\Lib\site-packages\urllib3\connectionpool.py:1129: InsecureRequestWarning: Unverified HTTPS request is being made to host 'petstore.swagger.io'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+  warnings.warn(</msg>
+<msg time="2026-12-14T18:15:18.764899" level="INFO">${resp} = &lt;Response [200]&gt;</msg>
+<var>${resp}</var>
+<arg>${PETSTORE_ALIAS}</arg>
+<arg>/pet/${pet_id}</arg>
+<arg>expected_status=${expected_status}</arg>
+<doc>Sends a DELETE request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2026-12-14T18:15:18.620627" elapsed="0.144401"/>
+</kw>
+<return>
+<value>${resp}</value>
+<status status="PASS" start="2026-12-14T18:15:18.765296" elapsed="0.000141"/>
+</return>
+<arg>${pet_id}</arg>
+<arg>200</arg>
+<status status="PASS" start="2026-12-14T18:15:18.619136" elapsed="0.146737"/>
+</kw>
+<kw name="Delete Pet" owner="petstore_keywords">
+<kw name="DELETE On Session" owner="RequestsLibrary">
+<msg time="2026-12-14T18:15:18.912238" level="INFO">DELETE Request : url=https://petstore.swagger.io/v2/pet/972118459 
+ path_url=/v2/pet/972118459 
+ headers={'User-Agent': 'python-requests/2.34.2', 'Accept-Encoding': 'gzip, deflate', 'Accept': 'application/json', 'Connection': 'keep-alive', 'Content-Type': 'application/json', 'Content-Length': '0'} 
+ body=None 
+ </msg>
+<msg time="2026-12-14T18:15:18.912517" level="INFO">DELETE Response : url=https://petstore.swagger.io/v2/pet/972118459 
+ status=404, reason=Not Found 
+ headers={'Date': 'Mon, 14 Dec 2026 18:15:18 GMT', 'Content-Length': '0', 'Connection': 'keep-alive', 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'GET, POST, DELETE, PUT', 'Access-Control-Allow-Headers': 'Content-Type, api_key, Authorization', 'Server': 'Jetty(9.2.9.v20150224)'} 
+ body=None 
+ </msg>
+<msg time="2026-12-14T18:15:18.912827" level="INFO">C:\Users\pc\Desktop\EXAMEN-QUALITE-LOGICIELLE\.venv\Lib\site-packages\urllib3\connectionpool.py:1129: InsecureRequestWarning: Unverified HTTPS request is being made to host 'petstore.swagger.io'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+  warnings.warn(</msg>
+<msg time="2026-12-14T18:15:18.913588" level="INFO">${resp} = &lt;Response [404]&gt;</msg>
+<var>${resp}</var>
+<arg>${PETSTORE_ALIAS}</arg>
+<arg>/pet/${pet_id}</arg>
+<arg>expected_status=${expected_status}</arg>
+<doc>Sends a DELETE request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2026-12-14T18:15:18.768749" elapsed="0.144973"/>
+</kw>
+<return>
+<value>${resp}</value>
+<status status="PASS" start="2026-12-14T18:15:18.913994" elapsed="0.000145"/>
+</return>
+<msg time="2026-12-14T18:15:18.914718" level="INFO">${second_del} = &lt;Response [404]&gt;</msg>
+<var>${second_del}</var>
+<arg>${pet_id}</arg>
+<arg>expected_status=any</arg>
+<status status="PASS" start="2026-12-14T18:15:18.766875" elapsed="0.147962"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-12-14T18:15:18.917967" level="INFO">Contrat Swagger attendu: 404 | Code obtenu: 404 | Corps: </msg>
+<arg>Contrat Swagger attendu: 404 | Code obtenu: ${second_del.status_code} | Corps: ${second_del.text}</arg>
+<arg>console=yes</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-12-14T18:15:18.916001" elapsed="0.002482"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2026-12-14T18:15:18.921311" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${second_del.status_code}</arg>
+<arg>404</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2026-12-14T18:15:18.919405" elapsed="0.002397"/>
+</kw>
+<kw name="Cleanup Pet If Exists" owner="petstore_keywords" type="TEARDOWN">
+<kw name="Run Keyword And Ignore Error" owner="BuiltIn">
+<kw name="DELETE On Session" owner="RequestsLibrary">
+<msg time="2026-12-14T18:15:19.072203" level="INFO">DELETE Request : url=https://petstore.swagger.io/v2/pet/972118459 
+ path_url=/v2/pet/972118459 
+ headers={'User-Agent': 'python-requests/2.34.2', 'Accept-Encoding': 'gzip, deflate', 'Accept': 'application/json', 'Connection': 'keep-alive', 'Content-Type': 'application/json', 'Content-Length': '0'} 
+ body=None 
+ </msg>
+<msg time="2026-12-14T18:15:19.072371" level="INFO">DELETE Response : url=https://petstore.swagger.io/v2/pet/972118459 
+ status=404, reason=Not Found 
+ headers={'Date': 'Mon, 14 Dec 2026 18:15:19 GMT', 'Content-Length': '0', 'Connection': 'keep-alive', 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'GET, POST, DELETE, PUT', 'Access-Control-Allow-Headers': 'Content-Type, api_key, Authorization', 'Server': 'Jetty(9.2.9.v20150224)'} 
+ body=None 
+ </msg>
+<msg time="2026-12-14T18:15:19.072566" level="INFO">C:\Users\pc\Desktop\EXAMEN-QUALITE-LOGICIELLE\.venv\Lib\site-packages\urllib3\connectionpool.py:1129: InsecureRequestWarning: Unverified HTTPS request is being made to host 'petstore.swagger.io'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+  warnings.warn(</msg>
+<arg>${PETSTORE_ALIAS}</arg>
+<arg>/pet/${pet_id}</arg>
+<arg>expected_status=any</arg>
+<doc>Sends a DELETE request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2026-12-14T18:15:18.930758" elapsed="0.142212"/>
+</kw>
+<arg>DELETE On Session</arg>
+<arg>${PETSTORE_ALIAS}</arg>
+<arg>/pet/${pet_id}</arg>
+<arg>expected_status=any</arg>
+<doc>Runs the given keyword with the given arguments and ignores possible errorw.</doc>
+<status status="PASS" start="2026-12-14T18:15:18.926687" elapsed="0.146495"/>
+</kw>
+<arg>${pet_id}</arg>
+<status status="PASS" start="2026-12-14T18:15:18.923954" elapsed="0.149431"/>
+</kw>
+<tag>api</tag>
+<tag>negative</tag>
+<status status="PASS" start="2026-12-14T18:15:18.452341" elapsed="0.621369"/>
+</test>
+<test id="s1-t7" name="Étape 3 - Validation du contrat JSON sur GET /pet/{petId}" line="85">
+<kw name="Generate Unique Pet Id" owner="petstore_keywords">
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-12-14T18:15:19.077961" level="INFO">${timestamp} = 972119077</msg>
+<var>${timestamp}</var>
+<arg>int(__import__('time').time() * 1000) % 900000000 + 100000000</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-12-14T18:15:19.076961" elapsed="0.001084"/>
+</kw>
+<return>
+<value>${timestamp}</value>
+<status status="PASS" start="2026-12-14T18:15:19.078196" elapsed="0.000083"/>
+</return>
+<msg time="2026-12-14T18:15:19.078598" level="INFO">${pet_id} = 972119077</msg>
+<var>${pet_id}</var>
+<status status="PASS" start="2026-12-14T18:15:19.076216" elapsed="0.002454"/>
+</kw>
+<kw name="Build Pet Payload" owner="petstore_keywords">
+<kw name="Get File" owner="OperatingSystem">
+<msg time="2026-12-14T18:15:19.080914" level="INFO" html="true">Getting file '&lt;a href="file://C:\Users\pc\Desktop\EXAMEN-QUALITE-LOGICIELLE\lab2-petstore-api\data\pet_template.json"&gt;C:\Users\pc\Desktop\EXAMEN-QUALITE-LOGICIELLE\lab2-petstore-api\data\pet_template.json&lt;/a&gt;'.</msg>
+<msg time="2026-12-14T18:15:19.082169" level="INFO">${raw} = {
+  "id": 0,
+  "category": {
+    "id": 1,
+    "name": "Dogs"
+  },
+  "name": "Rex",
+  "photoUrls": [
+    "https://example.com/rex.jpg"
+  ],
+  "tags": [
+    {
+      "id": 1,
+      "name": "lab2-m1gl"
+  ...</msg>
+<var>${raw}</var>
+<arg>${PET_TEMPLATE_FILE}</arg>
+<doc>Returns the contents of a specified file.</doc>
+<status status="PASS" start="2026-12-14T18:15:19.080338" elapsed="0.001993"/>
+</kw>
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-12-14T18:15:19.084972" level="INFO">${payload} = {'id': 0, 'category': {'id': 1, 'name': 'Dogs'}, 'name': 'Rex', 'photoUrls': ['https://example.com/rex.jpg'], 'tags': [{'id': 1, 'name': 'lab2-m1gl'}], 'status': 'available'}</msg>
+<var>${payload}</var>
+<arg>json.loads('''${raw}''')</arg>
+<arg>modules=json</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-12-14T18:15:19.083139" elapsed="0.002026"/>
+</kw>
+<kw name="Set To Dictionary" owner="Collections">
+<arg>${payload}</arg>
+<arg>id=${pet_id}</arg>
+<arg>name=${name}</arg>
+<arg>status=${status}</arg>
+<doc>Adds the given `key_value_pairs` and/or `items` to the `dictionary`.</doc>
+<status status="PASS" start="2026-12-14T18:15:19.085657" elapsed="0.000655"/>
+</kw>
+<return>
+<value>${payload}</value>
+<status status="PASS" start="2026-12-14T18:15:19.086466" elapsed="0.000164"/>
+</return>
+<msg time="2026-12-14T18:15:19.086968" level="INFO">${payload} = {'id': 972119077, 'category': {'id': 1, 'name': 'Dogs'}, 'name': 'SchemaPet', 'photoUrls': ['https://example.com/rex.jpg'], 'tags': [{'id': 1, 'name': 'lab2-m1gl'}], 'status': 'pending'}</msg>
+<var>${payload}</var>
+<arg>${pet_id}</arg>
+<arg>SchemaPet</arg>
+<arg>pending</arg>
+<status status="PASS" start="2026-12-14T18:15:19.079284" elapsed="0.007760"/>
+</kw>
+<kw name="Create Pet" owner="petstore_keywords">
+<kw name="POST On Session" owner="RequestsLibrary">
+<msg time="2026-12-14T18:15:19.230300" level="INFO">POST Request : url=https://petstore.swagger.io/v2/pet 
+ path_url=/v2/pet 
+ headers={'User-Agent': 'python-requests/2.34.2', 'Accept-Encoding': 'gzip, deflate', 'Accept': 'application/json', 'Connection': 'keep-alive', 'Content-Type': 'application/json', 'Content-Length': '186'} 
+ body=b'{"id": 972119077, "category": {"id": 1, "name": "Dogs"}, "name": "SchemaPet", "photoUrls": ["https://example.com/rex.jpg"], "tags": [{"id": 1, "name": "lab2-m1gl"}], "status": "pending"}' 
+ </msg>
+<msg time="2026-12-14T18:15:19.230684" level="INFO">POST Response : url=https://petstore.swagger.io/v2/pet 
+ status=200, reason=OK 
+ headers={'Date': 'Mon, 14 Dec 2026 18:15:19 GMT', 'Content-Type': 'application/json', 'Transfer-Encoding': 'chunked', 'Connection': 'keep-alive', 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'GET, POST, DELETE, PUT', 'Access-Control-Allow-Headers': 'Content-Type, api_key, Authorization', 'Server': 'Jetty(9.2.9.v20150224)'} 
+ body={"id":972119077,"category":{"id":1,"name":"Dogs"},"name":"SchemaPet","photoUrls":["https://example.com/rex.jpg"],"tags":[{"id":1,"name":"lab2-m1gl"}],"status":"pending"} 
+ </msg>
+<msg time="2026-12-14T18:15:19.230987" level="INFO">C:\Users\pc\Desktop\EXAMEN-QUALITE-LOGICIELLE\.venv\Lib\site-packages\urllib3\connectionpool.py:1129: InsecureRequestWarning: Unverified HTTPS request is being made to host 'petstore.swagger.io'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+  warnings.warn(</msg>
+<msg time="2026-12-14T18:15:19.231756" level="INFO">${resp} = &lt;Response [200]&gt;</msg>
+<var>${resp}</var>
+<arg>${PETSTORE_ALIAS}</arg>
+<arg>/pet</arg>
+<arg>json=${payload}</arg>
+<arg>expected_status=${expected_status}</arg>
+<doc>Sends a POST request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2026-12-14T18:15:19.089105" elapsed="0.142779"/>
+</kw>
+<return>
+<value>${resp}</value>
+<status status="PASS" start="2026-12-14T18:15:19.232158" elapsed="0.000144"/>
+</return>
+<arg>${payload}</arg>
+<arg>200</arg>
+<status status="PASS" start="2026-12-14T18:15:19.088108" elapsed="0.144630"/>
+</kw>
+<kw name="Get Pet" owner="petstore_keywords">
+<kw name="GET On Session" owner="RequestsLibrary">
+<msg time="2026-12-14T18:15:19.377594" level="INFO">GET Request : url=https://petstore.swagger.io/v2/pet/972119077 
+ path_url=/v2/pet/972119077 
+ headers={'User-Agent': 'python-requests/2.34.2', 'Accept-Encoding': 'gzip, deflate', 'Accept': 'application/json', 'Connection': 'keep-alive', 'Content-Type': 'application/json'} 
+ body=None 
+ </msg>
+<msg time="2026-12-14T18:15:19.377970" level="INFO">GET Response : url=https://petstore.swagger.io/v2/pet/972119077 
+ status=200, reason=OK 
+ headers={'Date': 'Mon, 14 Dec 2026 18:15:19 GMT', 'Content-Type': 'application/json', 'Transfer-Encoding': 'chunked', 'Connection': 'keep-alive', 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'GET, POST, DELETE, PUT', 'Access-Control-Allow-Headers': 'Content-Type, api_key, Authorization', 'Server': 'Jetty(9.2.9.v20150224)'} 
+ body={"id":972119077,"category":{"id":1,"name":"Dogs"},"name":"SchemaPet","photoUrls":["https://example.com/rex.jpg"],"tags":[{"id":1,"name":"lab2-m1gl"}],"status":"pending"} 
+ </msg>
+<msg time="2026-12-14T18:15:19.378243" level="INFO">C:\Users\pc\Desktop\EXAMEN-QUALITE-LOGICIELLE\.venv\Lib\site-packages\urllib3\connectionpool.py:1129: InsecureRequestWarning: Unverified HTTPS request is being made to host 'petstore.swagger.io'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+  warnings.warn(</msg>
+<msg time="2026-12-14T18:15:19.379037" level="INFO">${resp} = &lt;Response [200]&gt;</msg>
+<var>${resp}</var>
+<arg>${PETSTORE_ALIAS}</arg>
+<arg>/pet/${pet_id}</arg>
+<arg>expected_status=${expected_status}</arg>
+<doc>Sends a GET request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2026-12-14T18:15:19.235207" elapsed="0.143965"/>
+</kw>
+<return>
+<value>${resp}</value>
+<status status="PASS" start="2026-12-14T18:15:19.379438" elapsed="0.000149"/>
+</return>
+<msg time="2026-12-14T18:15:19.380169" level="INFO">${resp} = &lt;Response [200]&gt;</msg>
+<var>${resp}</var>
+<arg>${pet_id}</arg>
+<arg>200</arg>
+<status status="PASS" start="2026-12-14T18:15:19.233745" elapsed="0.146543"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-12-14T18:15:19.382997" level="INFO">${body} = {'id': 972119077, 'category': {'id': 1, 'name': 'Dogs'}, 'name': 'SchemaPet', 'photoUrls': ['https://example.com/rex.jpg'], 'tags': [{'id': 1, 'name': 'lab2-m1gl'}], 'status': 'pending'}</msg>
+<var>${body}</var>
+<arg>${resp.json()}</arg>
+<doc>Returns the given values which can then be assigned to a variable.</doc>
+<status status="PASS" start="2026-12-14T18:15:19.381203" elapsed="0.001932"/>
+</kw>
+<kw name="Validate Pet Schema" owner="petstore_keywords">
+<kw name="Get File" owner="OperatingSystem">
+<msg time="2026-12-14T18:15:19.386101" level="INFO" html="true">Getting file '&lt;a href="file://C:\Users\pc\Desktop\EXAMEN-QUALITE-LOGICIELLE\lab2-petstore-api\data\pet_schema.json"&gt;C:\Users\pc\Desktop\EXAMEN-QUALITE-LOGICIELLE\lab2-petstore-api\data\pet_schema.json&lt;/a&gt;'.</msg>
+<msg time="2026-12-14T18:15:19.408766" level="INFO">${schema_raw} = {
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "required": ["id", "name", "photoUrls", "status"],
+  "properties": {
+    "id": { "type": "integer" },
+    "category": {
+...</msg>
+<var>${schema_raw}</var>
+<arg>${PET_SCHEMA_FILE}</arg>
+<doc>Returns the contents of a specified file.</doc>
+<status status="PASS" start="2026-12-14T18:15:19.385396" elapsed="0.023494"/>
+</kw>
+<kw name="Evaluate" owner="BuiltIn">
+<arg>jsonschema.validate(instance=${instance}, schema=json.loads('''${schema_raw}'''))</arg>
+<arg>modules=json,jsonschema</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-12-14T18:15:19.409453" elapsed="0.416142"/>
+</kw>
+<arg>${body}</arg>
+<status status="PASS" start="2026-12-14T18:15:19.384158" elapsed="0.441564"/>
+</kw>
+<kw name="Cleanup Pet If Exists" owner="petstore_keywords" type="TEARDOWN">
+<kw name="Run Keyword And Ignore Error" owner="BuiltIn">
+<kw name="DELETE On Session" owner="RequestsLibrary">
+<msg time="2026-12-14T18:15:19.966936" level="INFO">DELETE Request : url=https://petstore.swagger.io/v2/pet/972119077 
+ path_url=/v2/pet/972119077 
+ headers={'User-Agent': 'python-requests/2.34.2', 'Accept-Encoding': 'gzip, deflate', 'Accept': 'application/json', 'Connection': 'keep-alive', 'Content-Type': 'application/json', 'Content-Length': '0'} 
+ body=None 
+ </msg>
+<msg time="2026-12-14T18:15:19.967382" level="INFO">DELETE Response : url=https://petstore.swagger.io/v2/pet/972119077 
+ status=200, reason=OK 
+ headers={'Date': 'Mon, 14 Dec 2026 18:15:19 GMT', 'Content-Type': 'application/json', 'Transfer-Encoding': 'chunked', 'Connection': 'keep-alive', 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'GET, POST, DELETE, PUT', 'Access-Control-Allow-Headers': 'Content-Type, api_key, Authorization', 'Server': 'Jetty(9.2.9.v20150224)'} 
+ body={"code":200,"type":"unknown","message":"972119077"} 
+ </msg>
+<msg time="2026-12-14T18:15:19.967666" level="INFO">C:\Users\pc\Desktop\EXAMEN-QUALITE-LOGICIELLE\.venv\Lib\site-packages\urllib3\connectionpool.py:1129: InsecureRequestWarning: Unverified HTTPS request is being made to host 'petstore.swagger.io'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+  warnings.warn(</msg>
+<arg>${PETSTORE_ALIAS}</arg>
+<arg>/pet/${pet_id}</arg>
+<arg>expected_status=any</arg>
+<doc>Sends a DELETE request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2026-12-14T18:15:19.827144" elapsed="0.141074"/>
+</kw>
+<arg>DELETE On Session</arg>
+<arg>${PETSTORE_ALIAS}</arg>
+<arg>/pet/${pet_id}</arg>
+<arg>expected_status=any</arg>
+<doc>Runs the given keyword with the given arguments and ignores possible errorw.</doc>
+<status status="PASS" start="2026-12-14T18:15:19.826695" elapsed="0.142194"/>
+</kw>
+<arg>${pet_id}</arg>
+<status status="PASS" start="2026-12-14T18:15:19.826256" elapsed="0.142977"/>
+</kw>
+<tag>api</tag>
+<tag>contract</tag>
+<status status="PASS" start="2026-12-14T18:15:19.074997" elapsed="0.894726"/>
+</test>
+<status status="FAIL" start="2026-12-14T18:15:15.530302" elapsed="4.442094"/>
+</suite>
+<statistics>
+<total>
+<stat pass="5" fail="2" skip="0">All Tests</stat>
+</total>
+<tag>
+<stat pass="5" fail="2" skip="0">api</stat>
+<stat pass="1" fail="0" skip="0">contract</stat>
+<stat pass="1" fail="0" skip="0">crud</stat>
+<stat pass="3" fail="2" skip="0">negative</stat>
+<stat pass="1" fail="0" skip="0">smoke</stat>
+</tag>
+<suite>
+<stat name="Petstore Tests" id="s1" pass="5" fail="2" skip="0">Petstore Tests</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>

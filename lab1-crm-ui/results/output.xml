@@ -1,0 +1,1235 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.5.1 (Python 3.13.17 on win32)" generated="2026-12-14T16:51:41.507491" rpa="false" schemaversion="5">
+<suite id="s1" name="Crm Tests" source="C:\Users\pc\Desktop\EXAMEN-QUALITE-LOGICIELLE\lab1-crm-ui\tests\crm_tests.robot">
+<test id="s1-t1" name="TC-1001 - Home page should load" line="7">
+<kw name="Open CRM Browser" owner="common_keywords" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-12-14T16:51:42.243860" level="INFO">Opening browser 'chrome' to base url 'https://automationplayground.com/crm/index.html'.</msg>
+<arg>${BASE_URL}</arg>
+<arg>${BROWSER}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-12-14T16:51:42.243448" elapsed="4.199436"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2026-12-14T16:51:46.443558" elapsed="0.042513"/>
+</kw>
+<kw name="Set Selenium Timeout" owner="SeleniumLibrary">
+<arg>${TIMEOUT}</arg>
+<doc>Sets the timeout that is used by various keywords.</doc>
+<status status="PASS" start="2026-12-14T16:51:46.486810" elapsed="0.001932"/>
+</kw>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>Customer Service</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2026-12-14T16:51:46.489020" elapsed="0.021509"/>
+</kw>
+<status status="PASS" start="2026-12-14T16:51:42.241996" elapsed="4.268829"/>
+</kw>
+<kw name="Page Should Contain" owner="SeleniumLibrary">
+<msg time="2026-12-14T16:51:46.526651" level="INFO">Current page contains text 'Customer Service'.</msg>
+<arg>Customer Service</arg>
+<doc>Verifies that current page contains ``text``.</doc>
+<status status="PASS" start="2026-12-14T16:51:46.511438" elapsed="0.015501"/>
+</kw>
+<kw name="Get Element Count" owner="SeleniumLibrary">
+<msg time="2026-12-14T16:51:46.578679" level="INFO">${links} = 2</msg>
+<var>${links}</var>
+<arg>xpath=//a</arg>
+<doc>Returns the number of elements matching ``locator``.</doc>
+<status status="PASS" start="2026-12-14T16:51:46.527731" elapsed="0.051107"/>
+</kw>
+<kw name="Should Be True" owner="BuiltIn">
+<arg>${links} &gt; 0</arg>
+<doc>Fails if the given condition is not true.</doc>
+<status status="PASS" start="2026-12-14T16:51:46.580367" elapsed="0.000957"/>
+</kw>
+<kw name="Close CRM Browser" owner="common_keywords" type="TEARDOWN">
+<kw name="Close All Browsers" owner="SeleniumLibrary">
+<doc>Closes all open browsers and resets the browser cache.</doc>
+<status status="PASS" start="2026-12-14T16:51:46.583536" elapsed="2.293766"/>
+</kw>
+<status status="PASS" start="2026-12-14T16:51:46.582544" elapsed="2.295250"/>
+</kw>
+<tag>smoke</tag>
+<tag>system</tag>
+<status status="PASS" start="2026-12-14T16:51:42.240721" elapsed="6.637936"/>
+</test>
+<test id="s1-t2" name="TC-1002 - Login should succeed with valid credentials" line="13">
+<kw name="Open CRM Browser" owner="common_keywords" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-12-14T16:51:48.890743" level="INFO">Opening browser 'chrome' to base url 'https://automationplayground.com/crm/index.html'.</msg>
+<arg>${BASE_URL}</arg>
+<arg>${BROWSER}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-12-14T16:51:48.889657" elapsed="3.891458"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2026-12-14T16:51:52.782330" elapsed="0.034797"/>
+</kw>
+<kw name="Set Selenium Timeout" owner="SeleniumLibrary">
+<arg>${TIMEOUT}</arg>
+<doc>Sets the timeout that is used by various keywords.</doc>
+<status status="PASS" start="2026-12-14T16:51:52.817412" elapsed="0.002410"/>
+</kw>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>Customer Service</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2026-12-14T16:51:52.820190" elapsed="0.018382"/>
+</kw>
+<status status="PASS" start="2026-12-14T16:51:48.885387" elapsed="3.953351"/>
+</kw>
+<kw name="Login With Valid Credentials" owner="common_keywords">
+<kw name="Go To Login Page" owner="common_keywords">
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Page Should Contain Link" owner="SeleniumLibrary">
+<msg time="2026-12-14T16:51:53.139637" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-11.png"&gt;&lt;img src="selenium-screenshot-11.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2026-12-14T16:51:53.139998" level="FAIL">Page should have contained link 'Login' but did not.</msg>
+<arg>Login</arg>
+<doc>Verifies link identified by ``locator`` is found from current page.</doc>
+<status status="FAIL" start="2026-12-14T16:51:52.840896" elapsed="0.303590">Page should have contained link 'Login' but did not.</status>
+</kw>
+<msg time="2026-12-14T16:51:53.144880" level="INFO">${has_login_link} = False</msg>
+<var>${has_login_link}</var>
+<arg>Page Should Contain Link</arg>
+<arg>Login</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-12-14T16:51:52.840198" elapsed="0.304775"/>
+</kw>
+<if>
+<branch type="IF" condition="${has_login_link}">
+<kw name="Click Link" owner="SeleniumLibrary">
+<arg>Login</arg>
+<doc>Clicks a link identified by ``locator``.</doc>
+<status status="NOT RUN" start="2026-12-14T16:51:53.145635" elapsed="0.000078"/>
+</kw>
+<status status="NOT RUN" start="2026-12-14T16:51:53.145245" elapsed="0.000575"/>
+</branch>
+<branch type="ELSE">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-12-14T16:51:53.146421" level="INFO">Opening url 'https://automationplayground.com/crm/login.html'</msg>
+<arg>https://automationplayground.com/crm/login.html</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-12-14T16:51:53.146171" elapsed="0.498520"/>
+</kw>
+<status status="PASS" start="2026-12-14T16:51:53.145936" elapsed="0.499184"/>
+</branch>
+<status status="PASS" start="2026-12-14T16:51:53.145172" elapsed="0.500258"/>
+</if>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>xpath=//input[@type='email' or @name='email' or @id='email-id']</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-14T16:51:53.645756" elapsed="0.046956"/>
+</kw>
+<status status="PASS" start="2026-12-14T16:51:52.839789" elapsed="0.853182"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-12-14T16:51:53.693958" level="INFO">Typing text 'admin@robotframeworktutorial.com' into text field 'xpath=//input[@type='email' or @name='email' or @id='email-id']'.</msg>
+<arg>xpath=//input[@type='email' or @name='email' or @id='email-id']</arg>
+<arg>${VALID_EMAIL}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-14T16:51:53.693334" elapsed="0.254100"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-12-14T16:51:53.948527" level="INFO">Typing text 'pwd' into text field 'xpath=//input[@type='password' or @name='password' or @id='password']'.</msg>
+<arg>xpath=//input[@type='password' or @name='password' or @id='password']</arg>
+<arg>${VALID_PASSWORD}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-14T16:51:53.947908" elapsed="0.093167"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-12-14T16:51:54.041628" level="INFO">Clicking button 'xpath=//button[@type='submit']'.</msg>
+<arg>xpath=//button[@type='submit']</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-14T16:51:54.041307" elapsed="0.113244"/>
+</kw>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>Customers</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2026-12-14T16:51:54.154972" elapsed="0.396406"/>
+</kw>
+<status status="PASS" start="2026-12-14T16:51:52.839262" elapsed="1.712545"/>
+</kw>
+<kw name="Page Should Contain" owner="SeleniumLibrary">
+<msg time="2026-12-14T16:51:54.564616" level="INFO">Current page contains text 'Customers'.</msg>
+<arg>Customers</arg>
+<doc>Verifies that current page contains ``text``.</doc>
+<status status="PASS" start="2026-12-14T16:51:54.552261" elapsed="0.012530"/>
+</kw>
+<kw name="Close CRM Browser" owner="common_keywords" type="TEARDOWN">
+<kw name="Close All Browsers" owner="SeleniumLibrary">
+<doc>Closes all open browsers and resets the browser cache.</doc>
+<status status="PASS" start="2026-12-14T16:51:54.565835" elapsed="2.398002"/>
+</kw>
+<status status="PASS" start="2026-12-14T16:51:54.565420" elapsed="2.398874"/>
+</kw>
+<tag>acceptance</tag>
+<tag>smoke</tag>
+<tag>system</tag>
+<status status="PASS" start="2026-12-14T16:51:48.881238" elapsed="8.083682"/>
+</test>
+<test id="s1-t3" name="TC-1003A - Login should fail with missing credentials" line="18">
+<kw name="Open CRM Browser" owner="common_keywords" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-12-14T16:51:56.969111" level="INFO">Opening browser 'chrome' to base url 'https://automationplayground.com/crm/index.html'.</msg>
+<arg>${BASE_URL}</arg>
+<arg>${BROWSER}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-12-14T16:51:56.968665" elapsed="3.900417"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2026-12-14T16:52:00.870521" elapsed="0.065799"/>
+</kw>
+<kw name="Set Selenium Timeout" owner="SeleniumLibrary">
+<arg>${TIMEOUT}</arg>
+<doc>Sets the timeout that is used by various keywords.</doc>
+<status status="PASS" start="2026-12-14T16:52:00.936912" elapsed="0.004361"/>
+</kw>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>Customer Service</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2026-12-14T16:52:00.941735" elapsed="0.032508"/>
+</kw>
+<status status="PASS" start="2026-12-14T16:51:56.967645" elapsed="4.006898"/>
+</kw>
+<kw name="Go To Login Page" owner="common_keywords">
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Page Should Contain Link" owner="SeleniumLibrary">
+<msg time="2026-12-14T16:52:01.243627" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-12.png"&gt;&lt;img src="selenium-screenshot-12.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2026-12-14T16:52:01.244140" level="FAIL">Page should have contained link 'Login' but did not.</msg>
+<arg>Login</arg>
+<doc>Verifies link identified by ``locator`` is found from current page.</doc>
+<status status="FAIL" start="2026-12-14T16:52:00.978480" elapsed="0.268307">Page should have contained link 'Login' but did not.</status>
+</kw>
+<msg time="2026-12-14T16:52:01.247130" level="INFO">${has_login_link} = False</msg>
+<var>${has_login_link}</var>
+<arg>Page Should Contain Link</arg>
+<arg>Login</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-12-14T16:52:00.977242" elapsed="0.269964"/>
+</kw>
+<if>
+<branch type="IF" condition="${has_login_link}">
+<kw name="Click Link" owner="SeleniumLibrary">
+<arg>Login</arg>
+<doc>Clicks a link identified by ``locator``.</doc>
+<status status="NOT RUN" start="2026-12-14T16:52:01.247818" elapsed="0.000078"/>
+</kw>
+<status status="NOT RUN" start="2026-12-14T16:52:01.247464" elapsed="0.000533"/>
+</branch>
+<branch type="ELSE">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-12-14T16:52:01.248587" level="INFO">Opening url 'https://automationplayground.com/crm/login.html'</msg>
+<arg>https://automationplayground.com/crm/login.html</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-12-14T16:52:01.248349" elapsed="0.631036"/>
+</kw>
+<status status="PASS" start="2026-12-14T16:52:01.248120" elapsed="0.631484"/>
+</branch>
+<status status="PASS" start="2026-12-14T16:52:01.247400" elapsed="0.632352"/>
+</if>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>xpath=//input[@type='email' or @name='email' or @id='email-id']</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-14T16:52:01.880133" elapsed="0.041527"/>
+</kw>
+<status status="PASS" start="2026-12-14T16:52:00.975984" elapsed="0.945960"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-12-14T16:52:01.923266" level="INFO">Clicking button 'xpath=//button[@type='submit']'.</msg>
+<arg>xpath=//button[@type='submit']</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-14T16:52:01.922659" elapsed="0.165937"/>
+</kw>
+<kw name="Page Should Contain" owner="SeleniumLibrary">
+<msg time="2026-12-14T16:52:02.114295" level="INFO">Current page contains text 'Login'.</msg>
+<arg>Login</arg>
+<doc>Verifies that current page contains ``text``.</doc>
+<status status="PASS" start="2026-12-14T16:52:02.089291" elapsed="0.025203"/>
+</kw>
+<kw name="Close CRM Browser" owner="common_keywords" type="TEARDOWN">
+<kw name="Close All Browsers" owner="SeleniumLibrary">
+<doc>Closes all open browsers and resets the browser cache.</doc>
+<status status="PASS" start="2026-12-14T16:52:02.116969" elapsed="2.394728"/>
+</kw>
+<status status="PASS" start="2026-12-14T16:52:02.115677" elapsed="2.396490"/>
+</kw>
+<tag>functional</tag>
+<tag>system</tag>
+<status status="PASS" start="2026-12-14T16:51:56.966509" elapsed="7.546370"/>
+</test>
+<test id="s1-t4" name="TC-1003B - Remember me checkbox should persist email address" line="24">
+<kw name="Open CRM Browser" owner="common_keywords" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-12-14T16:52:04.519848" level="INFO">Opening browser 'chrome' to base url 'https://automationplayground.com/crm/index.html'.</msg>
+<arg>${BASE_URL}</arg>
+<arg>${BROWSER}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-12-14T16:52:04.519047" elapsed="4.021534"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2026-12-14T16:52:08.541352" elapsed="0.079361"/>
+</kw>
+<kw name="Set Selenium Timeout" owner="SeleniumLibrary">
+<arg>${TIMEOUT}</arg>
+<doc>Sets the timeout that is used by various keywords.</doc>
+<status status="PASS" start="2026-12-14T16:52:08.621439" elapsed="0.004220"/>
+</kw>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>Customer Service</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2026-12-14T16:52:08.626402" elapsed="0.048123"/>
+</kw>
+<status status="PASS" start="2026-12-14T16:52:04.517220" elapsed="4.157747"/>
+</kw>
+<kw name="Go To Login Page" owner="common_keywords">
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Page Should Contain Link" owner="SeleniumLibrary">
+<msg time="2026-12-14T16:52:08.923279" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-13.png"&gt;&lt;img src="selenium-screenshot-13.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2026-12-14T16:52:08.923671" level="FAIL">Page should have contained link 'Login' but did not.</msg>
+<arg>Login</arg>
+<doc>Verifies link identified by ``locator`` is found from current page.</doc>
+<status status="FAIL" start="2026-12-14T16:52:08.680654" elapsed="0.245410">Page should have contained link 'Login' but did not.</status>
+</kw>
+<msg time="2026-12-14T16:52:08.926408" level="INFO">${has_login_link} = False</msg>
+<var>${has_login_link}</var>
+<arg>Page Should Contain Link</arg>
+<arg>Login</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-12-14T16:52:08.678867" elapsed="0.247683"/>
+</kw>
+<if>
+<branch type="IF" condition="${has_login_link}">
+<kw name="Click Link" owner="SeleniumLibrary">
+<arg>Login</arg>
+<doc>Clicks a link identified by ``locator``.</doc>
+<status status="NOT RUN" start="2026-12-14T16:52:08.927255" elapsed="0.000063"/>
+</kw>
+<status status="NOT RUN" start="2026-12-14T16:52:08.926958" elapsed="0.000448"/>
+</branch>
+<branch type="ELSE">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-12-14T16:52:08.927861" level="INFO">Opening url 'https://automationplayground.com/crm/login.html'</msg>
+<arg>https://automationplayground.com/crm/login.html</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-12-14T16:52:08.927662" elapsed="0.448036"/>
+</kw>
+<status status="PASS" start="2026-12-14T16:52:08.927486" elapsed="0.448357"/>
+</branch>
+<status status="PASS" start="2026-12-14T16:52:08.926901" elapsed="0.449030"/>
+</if>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>xpath=//input[@type='email' or @name='email' or @id='email-id']</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-14T16:52:09.376218" elapsed="0.043198"/>
+</kw>
+<status status="PASS" start="2026-12-14T16:52:08.677032" elapsed="0.742622"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-12-14T16:52:09.420970" level="INFO">Typing text 'admin@robotframeworktutorial.com' into text field 'xpath=//input[@type='email' or @name='email' or @id='email-id']'.</msg>
+<arg>xpath=//input[@type='email' or @name='email' or @id='email-id']</arg>
+<arg>${VALID_EMAIL}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-14T16:52:09.420337" elapsed="0.267075"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-12-14T16:52:09.688587" level="INFO">Typing text 'pwd' into text field 'xpath=//input[@type='password' or @name='password' or @id='password']'.</msg>
+<arg>xpath=//input[@type='password' or @name='password' or @id='password']</arg>
+<arg>${VALID_PASSWORD}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-14T16:52:09.688016" elapsed="0.102729"/>
+</kw>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Page Should Contain Element" owner="SeleniumLibrary">
+<msg time="2026-12-14T16:52:09.806063" level="INFO">Current page contains element 'xpath=//input[@type='checkbox']'.</msg>
+<arg>xpath=//input[@type='checkbox']</arg>
+<doc>Verifies that element ``locator`` is found on the current page.</doc>
+<status status="PASS" start="2026-12-14T16:52:09.793211" elapsed="0.013066"/>
+</kw>
+<msg time="2026-12-14T16:52:09.806570" level="INFO">${has_remember} = True</msg>
+<var>${has_remember}</var>
+<arg>Page Should Contain Element</arg>
+<arg>xpath=//input[@type='checkbox']</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-12-14T16:52:09.792447" elapsed="0.014198"/>
+</kw>
+<if>
+<branch type="IF" condition="${has_remember}">
+<kw name="Select Checkbox" owner="SeleniumLibrary">
+<msg time="2026-12-14T16:52:09.807891" level="INFO">Selecting checkbox 'xpath=//input[@type='checkbox']'.</msg>
+<arg>xpath=//input[@type='checkbox']</arg>
+<doc>Selects the checkbox identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-14T16:52:09.807430" elapsed="0.133309"/>
+</kw>
+<status status="PASS" start="2026-12-14T16:52:09.807084" elapsed="0.133838"/>
+</branch>
+<status status="PASS" start="2026-12-14T16:52:09.807028" elapsed="0.134017"/>
+</if>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-12-14T16:52:09.942266" level="INFO">Clicking button 'xpath=//button[@type='submit']'.</msg>
+<arg>xpath=//button[@type='submit']</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-14T16:52:09.941677" elapsed="0.618165"/>
+</kw>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>Customers</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2026-12-14T16:52:10.560590" elapsed="0.012702"/>
+</kw>
+<kw name="Logout From CRM" owner="common_keywords">
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Page Should Contain Link" owner="SeleniumLibrary">
+<msg time="2026-12-14T16:52:10.593839" level="INFO">Current page contains link 'Sign Out'.</msg>
+<arg>Sign Out</arg>
+<doc>Verifies link identified by ``locator`` is found from current page.</doc>
+<status status="PASS" start="2026-12-14T16:52:10.574872" elapsed="0.019165"/>
+</kw>
+<msg time="2026-12-14T16:52:10.594348" level="INFO">${has_signout} = True</msg>
+<var>${has_signout}</var>
+<arg>Page Should Contain Link</arg>
+<arg>Sign Out</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-12-14T16:52:10.574326" elapsed="0.020099"/>
+</kw>
+<if>
+<branch type="IF" condition="${has_signout}">
+<kw name="Click Link" owner="SeleniumLibrary">
+<msg time="2026-12-14T16:52:10.596038" level="INFO">Clicking link 'Sign Out'.</msg>
+<arg>Sign Out</arg>
+<doc>Clicks a link identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-14T16:52:10.595458" elapsed="0.417978"/>
+</kw>
+<status status="PASS" start="2026-12-14T16:52:10.594712" elapsed="0.418905"/>
+</branch>
+<branch type="ELSE">
+<kw name="Go To" owner="SeleniumLibrary">
+<arg>${BASE_URL}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="NOT RUN" start="2026-12-14T16:52:11.014020" elapsed="0.000083"/>
+</kw>
+<status status="NOT RUN" start="2026-12-14T16:52:11.013727" elapsed="0.000533"/>
+</branch>
+<status status="PASS" start="2026-12-14T16:52:10.594633" elapsed="0.419716"/>
+</if>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>Customer Service</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2026-12-14T16:52:11.014608" elapsed="0.015187"/>
+</kw>
+<status status="PASS" start="2026-12-14T16:52:10.573938" elapsed="0.456093"/>
+</kw>
+<kw name="Go To Login Page" owner="common_keywords">
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Page Should Contain Link" owner="SeleniumLibrary">
+<msg time="2026-12-14T16:52:11.219049" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-14.png"&gt;&lt;img src="selenium-screenshot-14.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2026-12-14T16:52:11.219428" level="FAIL">Page should have contained link 'Login' but did not.</msg>
+<arg>Login</arg>
+<doc>Verifies link identified by ``locator`` is found from current page.</doc>
+<status status="FAIL" start="2026-12-14T16:52:11.032943" elapsed="0.188551">Page should have contained link 'Login' but did not.</status>
+</kw>
+<msg time="2026-12-14T16:52:11.221830" level="INFO">${has_login_link} = False</msg>
+<var>${has_login_link}</var>
+<arg>Page Should Contain Link</arg>
+<arg>Login</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-12-14T16:52:11.032131" elapsed="0.189794"/>
+</kw>
+<if>
+<branch type="IF" condition="${has_login_link}">
+<kw name="Click Link" owner="SeleniumLibrary">
+<arg>Login</arg>
+<doc>Clicks a link identified by ``locator``.</doc>
+<status status="NOT RUN" start="2026-12-14T16:52:11.222556" elapsed="0.000073"/>
+</kw>
+<status status="NOT RUN" start="2026-12-14T16:52:11.222204" elapsed="0.000531"/>
+</branch>
+<branch type="ELSE">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-12-14T16:52:11.223316" level="INFO">Opening url 'https://automationplayground.com/crm/login.html'</msg>
+<arg>https://automationplayground.com/crm/login.html</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-12-14T16:52:11.223079" elapsed="0.112267"/>
+</kw>
+<status status="PASS" start="2026-12-14T16:52:11.222829" elapsed="0.112984"/>
+</branch>
+<status status="PASS" start="2026-12-14T16:52:11.222146" elapsed="0.113849"/>
+</if>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>xpath=//input[@type='email' or @name='email' or @id='email-id']</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-14T16:52:11.336473" elapsed="0.048602"/>
+</kw>
+<status status="PASS" start="2026-12-14T16:52:11.031486" elapsed="0.353987"/>
+</kw>
+<kw name="Get Value" owner="SeleniumLibrary">
+<msg time="2026-12-14T16:52:11.440263" level="INFO">${email_val} = </msg>
+<var>${email_val}</var>
+<arg>xpath=//input[@type='email' or @name='email' or @id='email-id']</arg>
+<doc>Returns the value attribute of the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-14T16:52:11.386892" elapsed="0.053559"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-12-14T16:52:11.443773" level="INFO">Email field after logout/re-login: </msg>
+<arg>Email field after logout/re-login: ${email_val}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-12-14T16:52:11.442668" elapsed="0.001220"/>
+</kw>
+<kw name="Close CRM Browser" owner="common_keywords" type="TEARDOWN">
+<kw name="Close All Browsers" owner="SeleniumLibrary">
+<doc>Closes all open browsers and resets the browser cache.</doc>
+<status status="PASS" start="2026-12-14T16:52:11.445526" elapsed="2.349060"/>
+</kw>
+<status status="PASS" start="2026-12-14T16:52:11.444743" elapsed="2.350028"/>
+</kw>
+<tag>acceptance</tag>
+<tag>functional</tag>
+<tag>system</tag>
+<status status="PASS" start="2026-12-14T16:52:04.515262" elapsed="9.279805"/>
+</test>
+<test id="s1-t5" name="TC-1004 - Should be able to log out" line="40">
+<kw name="Open CRM Browser" owner="common_keywords" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-12-14T16:52:13.797691" level="INFO">Opening browser 'chrome' to base url 'https://automationplayground.com/crm/index.html'.</msg>
+<arg>${BASE_URL}</arg>
+<arg>${BROWSER}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-12-14T16:52:13.797400" elapsed="4.007217"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2026-12-14T16:52:17.804913" elapsed="0.030013"/>
+</kw>
+<kw name="Set Selenium Timeout" owner="SeleniumLibrary">
+<arg>${TIMEOUT}</arg>
+<doc>Sets the timeout that is used by various keywords.</doc>
+<status status="PASS" start="2026-12-14T16:52:17.835916" elapsed="0.002296"/>
+</kw>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>Customer Service</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2026-12-14T16:52:17.838561" elapsed="0.019510"/>
+</kw>
+<status status="PASS" start="2026-12-14T16:52:13.796746" elapsed="4.061512"/>
+</kw>
+<kw name="Login With Valid Credentials" owner="common_keywords">
+<kw name="Go To Login Page" owner="common_keywords">
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Page Should Contain Link" owner="SeleniumLibrary">
+<msg time="2026-12-14T16:52:18.066429" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-15.png"&gt;&lt;img src="selenium-screenshot-15.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2026-12-14T16:52:18.066799" level="FAIL">Page should have contained link 'Login' but did not.</msg>
+<arg>Login</arg>
+<doc>Verifies link identified by ``locator`` is found from current page.</doc>
+<status status="FAIL" start="2026-12-14T16:52:17.861015" elapsed="0.207983">Page should have contained link 'Login' but did not.</status>
+</kw>
+<msg time="2026-12-14T16:52:18.069335" level="INFO">${has_login_link} = False</msg>
+<var>${has_login_link}</var>
+<arg>Page Should Contain Link</arg>
+<arg>Login</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-12-14T16:52:17.860022" elapsed="0.209396"/>
+</kw>
+<if>
+<branch type="IF" condition="${has_login_link}">
+<kw name="Click Link" owner="SeleniumLibrary">
+<arg>Login</arg>
+<doc>Clicks a link identified by ``locator``.</doc>
+<status status="NOT RUN" start="2026-12-14T16:52:18.070049" elapsed="0.000076"/>
+</kw>
+<status status="NOT RUN" start="2026-12-14T16:52:18.069680" elapsed="0.000554"/>
+</branch>
+<branch type="ELSE">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-12-14T16:52:18.070948" level="INFO">Opening url 'https://automationplayground.com/crm/login.html'</msg>
+<arg>https://automationplayground.com/crm/login.html</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-12-14T16:52:18.070605" elapsed="0.607827"/>
+</kw>
+<status status="PASS" start="2026-12-14T16:52:18.070339" elapsed="0.608363"/>
+</branch>
+<status status="PASS" start="2026-12-14T16:52:18.069622" elapsed="0.609233"/>
+</if>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>xpath=//input[@type='email' or @name='email' or @id='email-id']</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-14T16:52:18.679322" elapsed="0.039943"/>
+</kw>
+<status status="PASS" start="2026-12-14T16:52:17.859474" elapsed="0.860235"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-12-14T16:52:18.727192" level="INFO">Typing text 'admin@robotframeworktutorial.com' into text field 'xpath=//input[@type='email' or @name='email' or @id='email-id']'.</msg>
+<arg>xpath=//input[@type='email' or @name='email' or @id='email-id']</arg>
+<arg>${VALID_EMAIL}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-14T16:52:18.720384" elapsed="0.245608"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-12-14T16:52:18.966694" level="INFO">Typing text 'pwd' into text field 'xpath=//input[@type='password' or @name='password' or @id='password']'.</msg>
+<arg>xpath=//input[@type='password' or @name='password' or @id='password']</arg>
+<arg>${VALID_PASSWORD}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-14T16:52:18.966350" elapsed="0.090179"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-12-14T16:52:19.057204" level="INFO">Clicking button 'xpath=//button[@type='submit']'.</msg>
+<arg>xpath=//button[@type='submit']</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-14T16:52:19.056781" elapsed="0.581662"/>
+</kw>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>Customers</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2026-12-14T16:52:19.638708" elapsed="0.012678"/>
+</kw>
+<status status="PASS" start="2026-12-14T16:52:17.858874" elapsed="1.792666"/>
+</kw>
+<kw name="Logout From CRM" owner="common_keywords">
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Page Should Contain Link" owner="SeleniumLibrary">
+<msg time="2026-12-14T16:52:19.675975" level="INFO">Current page contains link 'Sign Out'.</msg>
+<arg>Sign Out</arg>
+<doc>Verifies link identified by ``locator`` is found from current page.</doc>
+<status status="PASS" start="2026-12-14T16:52:19.655521" elapsed="0.020629"/>
+</kw>
+<msg time="2026-12-14T16:52:19.676369" level="INFO">${has_signout} = True</msg>
+<var>${has_signout}</var>
+<arg>Page Should Contain Link</arg>
+<arg>Sign Out</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-12-14T16:52:19.652553" elapsed="0.023863"/>
+</kw>
+<if>
+<branch type="IF" condition="${has_signout}">
+<kw name="Click Link" owner="SeleniumLibrary">
+<msg time="2026-12-14T16:52:19.677122" level="INFO">Clicking link 'Sign Out'.</msg>
+<arg>Sign Out</arg>
+<doc>Clicks a link identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-14T16:52:19.676814" elapsed="0.425992"/>
+</kw>
+<status status="PASS" start="2026-12-14T16:52:19.676581" elapsed="0.426396"/>
+</branch>
+<branch type="ELSE">
+<kw name="Go To" owner="SeleniumLibrary">
+<arg>${BASE_URL}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="NOT RUN" start="2026-12-14T16:52:20.103445" elapsed="0.000086"/>
+</kw>
+<status status="NOT RUN" start="2026-12-14T16:52:20.103102" elapsed="0.000570"/>
+</branch>
+<status status="PASS" start="2026-12-14T16:52:19.676544" elapsed="0.427216"/>
+</if>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>Customer Service</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2026-12-14T16:52:20.103994" elapsed="0.015477"/>
+</kw>
+<status status="PASS" start="2026-12-14T16:52:19.652149" elapsed="0.467577"/>
+</kw>
+<kw name="Close CRM Browser" owner="common_keywords" type="TEARDOWN">
+<kw name="Close All Browsers" owner="SeleniumLibrary">
+<doc>Closes all open browsers and resets the browser cache.</doc>
+<status status="PASS" start="2026-12-14T16:52:20.121438" elapsed="2.357330"/>
+</kw>
+<status status="PASS" start="2026-12-14T16:52:20.120770" elapsed="2.358524"/>
+</kw>
+<tag>acceptance</tag>
+<tag>functional</tag>
+<tag>system</tag>
+<status status="PASS" start="2026-12-14T16:52:13.795994" elapsed="8.684242"/>
+</test>
+<test id="s1-t6" name="TC-1005 - Customers page should display multiple customers" line="45">
+<kw name="Open CRM Browser" owner="common_keywords" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-12-14T16:52:22.487569" level="INFO">Opening browser 'chrome' to base url 'https://automationplayground.com/crm/index.html'.</msg>
+<arg>${BASE_URL}</arg>
+<arg>${BROWSER}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-12-14T16:52:22.486720" elapsed="3.973197"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2026-12-14T16:52:26.460220" elapsed="0.033302"/>
+</kw>
+<kw name="Set Selenium Timeout" owner="SeleniumLibrary">
+<arg>${TIMEOUT}</arg>
+<doc>Sets the timeout that is used by various keywords.</doc>
+<status status="PASS" start="2026-12-14T16:52:26.494374" elapsed="0.003473"/>
+</kw>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>Customer Service</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2026-12-14T16:52:26.498162" elapsed="0.018879"/>
+</kw>
+<status status="PASS" start="2026-12-14T16:52:22.484939" elapsed="4.032299"/>
+</kw>
+<kw name="Login With Valid Credentials" owner="common_keywords">
+<kw name="Go To Login Page" owner="common_keywords">
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Page Should Contain Link" owner="SeleniumLibrary">
+<msg time="2026-12-14T16:52:26.750997" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-16.png"&gt;&lt;img src="selenium-screenshot-16.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2026-12-14T16:52:26.751500" level="FAIL">Page should have contained link 'Login' but did not.</msg>
+<arg>Login</arg>
+<doc>Verifies link identified by ``locator`` is found from current page.</doc>
+<status status="FAIL" start="2026-12-14T16:52:26.519326" elapsed="0.234195">Page should have contained link 'Login' but did not.</status>
+</kw>
+<msg time="2026-12-14T16:52:26.753847" level="INFO">${has_login_link} = False</msg>
+<var>${has_login_link}</var>
+<arg>Page Should Contain Link</arg>
+<arg>Login</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-12-14T16:52:26.518816" elapsed="0.235105"/>
+</kw>
+<if>
+<branch type="IF" condition="${has_login_link}">
+<kw name="Click Link" owner="SeleniumLibrary">
+<arg>Login</arg>
+<doc>Clicks a link identified by ``locator``.</doc>
+<status status="NOT RUN" start="2026-12-14T16:52:26.754510" elapsed="0.000075"/>
+</kw>
+<status status="NOT RUN" start="2026-12-14T16:52:26.754153" elapsed="0.000535"/>
+</branch>
+<branch type="ELSE">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-12-14T16:52:26.755286" level="INFO">Opening url 'https://automationplayground.com/crm/login.html'</msg>
+<arg>https://automationplayground.com/crm/login.html</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-12-14T16:52:26.755005" elapsed="0.644887"/>
+</kw>
+<status status="PASS" start="2026-12-14T16:52:26.754786" elapsed="0.645328"/>
+</branch>
+<status status="PASS" start="2026-12-14T16:52:26.754098" elapsed="0.646137"/>
+</if>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>xpath=//input[@type='email' or @name='email' or @id='email-id']</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-14T16:52:27.400780" elapsed="0.071721"/>
+</kw>
+<status status="PASS" start="2026-12-14T16:52:26.518432" elapsed="0.954342"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-12-14T16:52:27.474066" level="INFO">Typing text 'admin@robotframeworktutorial.com' into text field 'xpath=//input[@type='email' or @name='email' or @id='email-id']'.</msg>
+<arg>xpath=//input[@type='email' or @name='email' or @id='email-id']</arg>
+<arg>${VALID_EMAIL}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-14T16:52:27.473200" elapsed="0.201585"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-12-14T16:52:27.675555" level="INFO">Typing text 'pwd' into text field 'xpath=//input[@type='password' or @name='password' or @id='password']'.</msg>
+<arg>xpath=//input[@type='password' or @name='password' or @id='password']</arg>
+<arg>${VALID_PASSWORD}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-14T16:52:27.675069" elapsed="0.096095"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-12-14T16:52:27.772119" level="INFO">Clicking button 'xpath=//button[@type='submit']'.</msg>
+<arg>xpath=//button[@type='submit']</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-14T16:52:27.771548" elapsed="0.722195"/>
+</kw>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>Customers</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2026-12-14T16:52:28.494665" elapsed="0.049978"/>
+</kw>
+<status status="PASS" start="2026-12-14T16:52:26.517831" elapsed="2.027327"/>
+</kw>
+<kw name="Get Element Count" owner="SeleniumLibrary">
+<msg time="2026-12-14T16:52:28.579880" level="INFO">${rows} = 6</msg>
+<var>${rows}</var>
+<arg>xpath=//table//tbody//tr</arg>
+<doc>Returns the number of elements matching ``locator``.</doc>
+<status status="PASS" start="2026-12-14T16:52:28.546670" elapsed="0.033307"/>
+</kw>
+<kw name="Should Be True" owner="BuiltIn">
+<arg>${rows} &gt; 1</arg>
+<doc>Fails if the given condition is not true.</doc>
+<status status="PASS" start="2026-12-14T16:52:28.580823" elapsed="0.001063"/>
+</kw>
+<kw name="Close CRM Browser" owner="common_keywords" type="TEARDOWN">
+<kw name="Close All Browsers" owner="SeleniumLibrary">
+<doc>Closes all open browsers and resets the browser cache.</doc>
+<status status="PASS" start="2026-12-14T16:52:28.584524" elapsed="2.319706"/>
+</kw>
+<status status="PASS" start="2026-12-14T16:52:28.583164" elapsed="2.321662"/>
+</kw>
+<tag>acceptance</tag>
+<tag>smoke</tag>
+<tag>system</tag>
+<status status="PASS" start="2026-12-14T16:52:22.482975" elapsed="8.422792"/>
+</test>
+<test id="s1-t7" name="TC-1006 - Should be able to add new customer" line="51">
+<kw name="Open CRM Browser" owner="common_keywords" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-12-14T16:52:30.914682" level="INFO">Opening browser 'chrome' to base url 'https://automationplayground.com/crm/index.html'.</msg>
+<arg>${BASE_URL}</arg>
+<arg>${BROWSER}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-12-14T16:52:30.913802" elapsed="4.026805"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2026-12-14T16:52:34.941302" elapsed="0.054143"/>
+</kw>
+<kw name="Set Selenium Timeout" owner="SeleniumLibrary">
+<arg>${TIMEOUT}</arg>
+<doc>Sets the timeout that is used by various keywords.</doc>
+<status status="PASS" start="2026-12-14T16:52:34.995906" elapsed="0.003739"/>
+</kw>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>Customer Service</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2026-12-14T16:52:35.000052" elapsed="0.024815"/>
+</kw>
+<status status="PASS" start="2026-12-14T16:52:30.911506" elapsed="4.113624"/>
+</kw>
+<kw name="Login With Valid Credentials" owner="common_keywords">
+<kw name="Go To Login Page" owner="common_keywords">
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Page Should Contain Link" owner="SeleniumLibrary">
+<msg time="2026-12-14T16:52:35.305174" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-17.png"&gt;&lt;img src="selenium-screenshot-17.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2026-12-14T16:52:35.305578" level="FAIL">Page should have contained link 'Login' but did not.</msg>
+<arg>Login</arg>
+<doc>Verifies link identified by ``locator`` is found from current page.</doc>
+<status status="FAIL" start="2026-12-14T16:52:35.029543" elapsed="0.278134">Page should have contained link 'Login' but did not.</status>
+</kw>
+<msg time="2026-12-14T16:52:35.308036" level="INFO">${has_login_link} = False</msg>
+<var>${has_login_link}</var>
+<arg>Page Should Contain Link</arg>
+<arg>Login</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-12-14T16:52:35.028800" elapsed="0.279314"/>
+</kw>
+<if>
+<branch type="IF" condition="${has_login_link}">
+<kw name="Click Link" owner="SeleniumLibrary">
+<arg>Login</arg>
+<doc>Clicks a link identified by ``locator``.</doc>
+<status status="NOT RUN" start="2026-12-14T16:52:35.308698" elapsed="0.000077"/>
+</kw>
+<status status="NOT RUN" start="2026-12-14T16:52:35.308352" elapsed="0.000531"/>
+</branch>
+<branch type="ELSE">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-12-14T16:52:35.309438" level="INFO">Opening url 'https://automationplayground.com/crm/login.html'</msg>
+<arg>https://automationplayground.com/crm/login.html</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-12-14T16:52:35.309199" elapsed="0.454068"/>
+</kw>
+<status status="PASS" start="2026-12-14T16:52:35.308980" elapsed="0.454601"/>
+</branch>
+<status status="PASS" start="2026-12-14T16:52:35.308295" elapsed="0.455458"/>
+</if>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>xpath=//input[@type='email' or @name='email' or @id='email-id']</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-14T16:52:35.764156" elapsed="0.031997"/>
+</kw>
+<status status="PASS" start="2026-12-14T16:52:35.028233" elapsed="0.768151"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-12-14T16:52:35.797516" level="INFO">Typing text 'admin@robotframeworktutorial.com' into text field 'xpath=//input[@type='email' or @name='email' or @id='email-id']'.</msg>
+<arg>xpath=//input[@type='email' or @name='email' or @id='email-id']</arg>
+<arg>${VALID_EMAIL}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-14T16:52:35.796829" elapsed="0.229264"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-12-14T16:52:36.027094" level="INFO">Typing text 'pwd' into text field 'xpath=//input[@type='password' or @name='password' or @id='password']'.</msg>
+<arg>xpath=//input[@type='password' or @name='password' or @id='password']</arg>
+<arg>${VALID_PASSWORD}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-14T16:52:36.026521" elapsed="0.096637"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-12-14T16:52:36.123744" level="INFO">Clicking button 'xpath=//button[@type='submit']'.</msg>
+<arg>xpath=//button[@type='submit']</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-14T16:52:36.123377" elapsed="0.146292"/>
+</kw>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>Customers</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2026-12-14T16:52:36.270084" elapsed="0.629159"/>
+</kw>
+<status status="PASS" start="2026-12-14T16:52:35.026929" elapsed="1.872548"/>
+</kw>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Page Should Contain Element" owner="SeleniumLibrary">
+<msg time="2026-12-14T16:52:36.920937" level="INFO">Current page contains element 'xpath=//a[contains(.,'New Customer')] | //button[contains(.,'New Customer')]'.</msg>
+<arg>xpath=//a[contains(.,'New Customer')] | //button[contains(.,'New Customer')]</arg>
+<doc>Verifies that element ``locator`` is found on the current page.</doc>
+<status status="PASS" start="2026-12-14T16:52:36.901221" elapsed="0.020013"/>
+</kw>
+<msg time="2026-12-14T16:52:36.921940" level="INFO">${has_new_btn} = True</msg>
+<var>${has_new_btn}</var>
+<arg>Page Should Contain Element</arg>
+<arg>xpath=//a[contains(.,'New Customer')] | //button[contains(.,'New Customer')]</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-12-14T16:52:36.900310" elapsed="0.021799"/>
+</kw>
+<if>
+<branch type="IF" condition="${has_new_btn}">
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-12-14T16:52:36.924779" level="INFO">${new_btn} = xpath=(//a[contains(.,'New Customer')] | //button[contains(.,'New Customer')])[1]</msg>
+<var>${new_btn}</var>
+<arg>xpath=(//a[contains(.,'New Customer')] | //button[contains(.,'New Customer')])[1]</arg>
+<doc>Returns the given values which can then be assigned to a variable.</doc>
+<status status="PASS" start="2026-12-14T16:52:36.923683" elapsed="0.001198"/>
+</kw>
+<kw name="Scroll Element Into View" owner="SeleniumLibrary">
+<arg>${new_btn}</arg>
+<doc>Scrolls the element identified by ``locator`` into view.</doc>
+<status status="PASS" start="2026-12-14T16:52:36.925292" elapsed="0.315007"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-12-14T16:52:37.242798" level="INFO">Clicking element 'xpath=(//a[contains(.,'New Customer')] | //button[contains(.,'New Customer')])[1]'.</msg>
+<arg>${new_btn}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-14T16:52:37.241444" elapsed="0.823048"/>
+</kw>
+<status status="PASS" start="2026-12-14T16:52:36.922932" elapsed="1.141939"/>
+</branch>
+<status status="PASS" start="2026-12-14T16:52:36.922825" elapsed="1.142618"/>
+</if>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>xpath=//input[@id='EmailAddress' or @name='email' or @type='email']</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-14T16:52:38.067502" elapsed="0.066009"/>
+</kw>
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-12-14T16:52:38.136404" level="INFO">${rand} = 1797267158</msg>
+<var>${rand}</var>
+<arg>int(__import__('time').time())</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-12-14T16:52:38.134478" elapsed="0.002041"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-12-14T16:52:38.138472" level="INFO">Typing text 'client.1797267158@example.com' into text field 'xpath=//input[@id='EmailAddress' or @name='email' or @type='email']'.</msg>
+<arg>xpath=//input[@id='EmailAddress' or @name='email' or @type='email']</arg>
+<arg>client.${rand}@example.com</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-14T16:52:38.137787" elapsed="0.213824"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-12-14T16:52:38.355704" level="INFO">Typing text 'Prenom1797267158' into text field 'xpath=//input[@id='FirstName' or @name='firstName']'.</msg>
+<arg>xpath=//input[@id='FirstName' or @name='firstName']</arg>
+<arg>Prenom${rand}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-14T16:52:38.353453" elapsed="0.199500"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-12-14T16:52:38.556167" level="INFO">Typing text 'Nom1797267158' into text field 'xpath=//input[@id='LastName' or @name='lastName']'.</msg>
+<arg>xpath=//input[@id='LastName' or @name='lastName']</arg>
+<arg>Nom${rand}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-14T16:52:38.554989" elapsed="0.197460"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-12-14T16:52:38.755383" level="INFO">Typing text 'Dakar' into text field 'xpath=//input[@id='City' or @name='city']'.</msg>
+<arg>xpath=//input[@id='City' or @name='city']</arg>
+<arg>Dakar</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-14T16:52:38.754344" elapsed="0.183165"/>
+</kw>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Page Should Contain Element" owner="SeleniumLibrary">
+<msg time="2026-12-14T16:52:38.960212" level="INFO">Current page contains element 'xpath=//select'.</msg>
+<arg>xpath=//select</arg>
+<doc>Verifies that element ``locator`` is found on the current page.</doc>
+<status status="PASS" start="2026-12-14T16:52:38.940254" elapsed="0.020250"/>
+</kw>
+<msg time="2026-12-14T16:52:38.960845" level="INFO">${has_state} = True</msg>
+<var>${has_state}</var>
+<arg>Page Should Contain Element</arg>
+<arg>xpath=//select</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-12-14T16:52:38.938431" elapsed="0.022487"/>
+</kw>
+<if>
+<branch type="IF" condition="${has_state}">
+<kw name="Select From List By Index" owner="SeleniumLibrary">
+<msg time="2026-12-14T16:52:38.962808" level="INFO">Selecting options from selection list 'xpath=//select' by index 1.</msg>
+<arg>xpath=//select</arg>
+<arg>1</arg>
+<doc>Selects options from selection list ``locator`` by ``indexes``.</doc>
+<status status="PASS" start="2026-12-14T16:52:38.962036" elapsed="0.200808"/>
+</kw>
+<status status="PASS" start="2026-12-14T16:52:38.961504" elapsed="0.201549"/>
+</branch>
+<status status="PASS" start="2026-12-14T16:52:38.961404" elapsed="0.201782"/>
+</if>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Page Should Contain Element" owner="SeleniumLibrary">
+<msg time="2026-12-14T16:52:39.186957" level="INFO">Current page contains element 'xpath=//input[@type='radio']'.</msg>
+<arg>xpath=//input[@type='radio']</arg>
+<doc>Verifies that element ``locator`` is found on the current page.</doc>
+<status status="PASS" start="2026-12-14T16:52:39.164852" elapsed="0.022456"/>
+</kw>
+<msg time="2026-12-14T16:52:39.187771" level="INFO">${has_gender} = True</msg>
+<var>${has_gender}</var>
+<arg>Page Should Contain Element</arg>
+<arg>xpath=//input[@type='radio']</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-12-14T16:52:39.163978" elapsed="0.023947"/>
+</kw>
+<if>
+<branch type="IF" condition="${has_gender}">
+<kw name="Select Radio Button" owner="SeleniumLibrary">
+<msg time="2026-12-14T16:52:39.190478" level="INFO">Selecting 'male' from radio button 'gender'.</msg>
+<arg>gender</arg>
+<arg>male</arg>
+<doc>Sets the radio button group ``group_name`` to ``value``.</doc>
+<status status="PASS" start="2026-12-14T16:52:39.189961" elapsed="0.161330"/>
+</kw>
+<status status="PASS" start="2026-12-14T16:52:39.189124" elapsed="0.162353"/>
+</branch>
+<status status="PASS" start="2026-12-14T16:52:39.188996" elapsed="0.162625"/>
+</if>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-12-14T16:52:39.354147" level="INFO">${submit_btn} = xpath=//button[@type='submit']</msg>
+<var>${submit_btn}</var>
+<arg>xpath=//button[@type='submit']</arg>
+<doc>Returns the given values which can then be assigned to a variable.</doc>
+<status status="PASS" start="2026-12-14T16:52:39.352557" elapsed="0.001858"/>
+</kw>
+<kw name="Scroll Element Into View" owner="SeleniumLibrary">
+<arg>${submit_btn}</arg>
+<doc>Scrolls the element identified by ``locator`` into view.</doc>
+<status status="PASS" start="2026-12-14T16:52:39.355309" elapsed="0.317627"/>
+</kw>
+<kw name="Wait Until Element Is Enabled" owner="SeleniumLibrary">
+<arg>${submit_btn}</arg>
+<doc>Waits until the element ``locator`` is enabled.</doc>
+<status status="PASS" start="2026-12-14T16:52:39.674629" elapsed="0.089645"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-12-14T16:52:39.767943" level="INFO">Clicking element 'xpath=//button[@type='submit']'.</msg>
+<arg>${submit_btn}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-14T16:52:39.766816" elapsed="0.642855"/>
+</kw>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>Customers</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2026-12-14T16:52:40.410810" elapsed="0.049199"/>
+</kw>
+<kw name="Close CRM Browser" owner="common_keywords" type="TEARDOWN">
+<kw name="Close All Browsers" owner="SeleniumLibrary">
+<doc>Closes all open browsers and resets the browser cache.</doc>
+<status status="PASS" start="2026-12-14T16:52:40.462154" elapsed="2.463463"/>
+</kw>
+<status status="PASS" start="2026-12-14T16:52:40.461343" elapsed="2.464588"/>
+</kw>
+<tag>acceptance</tag>
+<tag>smoke</tag>
+<status status="PASS" start="2026-12-14T16:52:30.909302" elapsed="12.017176"/>
+</test>
+<test id="s1-t8" name="TC-1007 - Should be able to cancel adding new customer" line="80">
+<kw name="Open CRM Browser" owner="common_keywords" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-12-14T16:52:42.938177" level="INFO">Opening browser 'chrome' to base url 'https://automationplayground.com/crm/index.html'.</msg>
+<arg>${BASE_URL}</arg>
+<arg>${BROWSER}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-12-14T16:52:42.937410" elapsed="3.995483"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2026-12-14T16:52:46.933377" elapsed="0.031546"/>
+</kw>
+<kw name="Set Selenium Timeout" owner="SeleniumLibrary">
+<arg>${TIMEOUT}</arg>
+<doc>Sets the timeout that is used by various keywords.</doc>
+<status status="PASS" start="2026-12-14T16:52:46.965209" elapsed="0.001730"/>
+</kw>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>Customer Service</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2026-12-14T16:52:46.967420" elapsed="0.019134"/>
+</kw>
+<status status="PASS" start="2026-12-14T16:52:42.929378" elapsed="4.057650"/>
+</kw>
+<kw name="Login With Valid Credentials" owner="common_keywords">
+<kw name="Go To Login Page" owner="common_keywords">
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Page Should Contain Link" owner="SeleniumLibrary">
+<msg time="2026-12-14T16:52:47.256431" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-18.png"&gt;&lt;img src="selenium-screenshot-18.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2026-12-14T16:52:47.256956" level="FAIL">Page should have contained link 'Login' but did not.</msg>
+<arg>Login</arg>
+<doc>Verifies link identified by ``locator`` is found from current page.</doc>
+<status status="FAIL" start="2026-12-14T16:52:46.991770" elapsed="0.267366">Page should have contained link 'Login' but did not.</status>
+</kw>
+<msg time="2026-12-14T16:52:47.259515" level="INFO">${has_login_link} = False</msg>
+<var>${has_login_link}</var>
+<arg>Page Should Contain Link</arg>
+<arg>Login</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-12-14T16:52:46.990161" elapsed="0.269445"/>
+</kw>
+<if>
+<branch type="IF" condition="${has_login_link}">
+<kw name="Click Link" owner="SeleniumLibrary">
+<arg>Login</arg>
+<doc>Clicks a link identified by ``locator``.</doc>
+<status status="NOT RUN" start="2026-12-14T16:52:47.260196" elapsed="0.000071"/>
+</kw>
+<status status="NOT RUN" start="2026-12-14T16:52:47.259841" elapsed="0.000523"/>
+</branch>
+<branch type="ELSE">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-12-14T16:52:47.260898" level="INFO">Opening url 'https://automationplayground.com/crm/login.html'</msg>
+<arg>https://automationplayground.com/crm/login.html</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-12-14T16:52:47.260664" elapsed="0.687608"/>
+</kw>
+<status status="PASS" start="2026-12-14T16:52:47.260457" elapsed="0.687999"/>
+</branch>
+<status status="PASS" start="2026-12-14T16:52:47.259783" elapsed="0.688785"/>
+</if>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>xpath=//input[@type='email' or @name='email' or @id='email-id']</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-14T16:52:47.948888" elapsed="0.043666"/>
+</kw>
+<status status="PASS" start="2026-12-14T16:52:46.988821" elapsed="1.003971"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-12-14T16:52:47.993778" level="INFO">Typing text 'admin@robotframeworktutorial.com' into text field 'xpath=//input[@type='email' or @name='email' or @id='email-id']'.</msg>
+<arg>xpath=//input[@type='email' or @name='email' or @id='email-id']</arg>
+<arg>${VALID_EMAIL}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-14T16:52:47.993172" elapsed="0.247208"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-12-14T16:52:48.241486" level="INFO">Typing text 'pwd' into text field 'xpath=//input[@type='password' or @name='password' or @id='password']'.</msg>
+<arg>xpath=//input[@type='password' or @name='password' or @id='password']</arg>
+<arg>${VALID_PASSWORD}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-14T16:52:48.240912" elapsed="0.104924"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-12-14T16:52:48.346443" level="INFO">Clicking button 'xpath=//button[@type='submit']'.</msg>
+<arg>xpath=//button[@type='submit']</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-14T16:52:48.346099" elapsed="0.486970"/>
+</kw>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>Customers</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2026-12-14T16:52:48.833671" elapsed="0.022329"/>
+</kw>
+<status status="PASS" start="2026-12-14T16:52:46.987733" elapsed="1.868517"/>
+</kw>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Page Should Contain Element" owner="SeleniumLibrary">
+<msg time="2026-12-14T16:52:48.875806" level="INFO">Current page contains element 'xpath=//a[contains(.,'New Customer')] | //button[contains(.,'New Customer')]'.</msg>
+<arg>xpath=//a[contains(.,'New Customer')] | //button[contains(.,'New Customer')]</arg>
+<doc>Verifies that element ``locator`` is found on the current page.</doc>
+<status status="PASS" start="2026-12-14T16:52:48.857990" elapsed="0.018015"/>
+</kw>
+<msg time="2026-12-14T16:52:48.876298" level="INFO">${has_new_btn} = True</msg>
+<var>${has_new_btn}</var>
+<arg>Page Should Contain Element</arg>
+<arg>xpath=//a[contains(.,'New Customer')] | //button[contains(.,'New Customer')]</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-12-14T16:52:48.857018" elapsed="0.019352"/>
+</kw>
+<if>
+<branch type="IF" condition="${has_new_btn}">
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-12-14T16:52:48.878169" level="INFO">${new_btn} = xpath=(//a[contains(.,'New Customer')] | //button[contains(.,'New Customer')])[1]</msg>
+<var>${new_btn}</var>
+<arg>xpath=(//a[contains(.,'New Customer')] | //button[contains(.,'New Customer')])[1]</arg>
+<doc>Returns the given values which can then be assigned to a variable.</doc>
+<status status="PASS" start="2026-12-14T16:52:48.877446" elapsed="0.000801"/>
+</kw>
+<kw name="Scroll Element Into View" owner="SeleniumLibrary">
+<arg>${new_btn}</arg>
+<doc>Scrolls the element identified by ``locator`` into view.</doc>
+<status status="PASS" start="2026-12-14T16:52:48.878534" elapsed="0.382710"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-12-14T16:52:49.263173" level="INFO">Clicking element 'xpath=(//a[contains(.,'New Customer')] | //button[contains(.,'New Customer')])[1]'.</msg>
+<arg>${new_btn}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-14T16:52:49.262089" elapsed="0.779632"/>
+</kw>
+<status status="PASS" start="2026-12-14T16:52:48.876972" elapsed="1.165433"/>
+</branch>
+<status status="PASS" start="2026-12-14T16:52:48.876852" elapsed="1.166390"/>
+</if>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Page Should Contain Element" owner="SeleniumLibrary">
+<msg time="2026-12-14T16:52:50.077039" level="INFO">Current page contains element 'xpath=//a[contains(.,'Cancel')] | //button[contains(.,'Cancel')]'.</msg>
+<arg>xpath=//a[contains(.,'Cancel')] | //button[contains(.,'Cancel')]</arg>
+<doc>Verifies that element ``locator`` is found on the current page.</doc>
+<status status="PASS" start="2026-12-14T16:52:50.046556" elapsed="0.031241"/>
+</kw>
+<msg time="2026-12-14T16:52:50.078489" level="INFO">${has_cancel} = True</msg>
+<var>${has_cancel}</var>
+<arg>Page Should Contain Element</arg>
+<arg>xpath=//a[contains(.,'Cancel')] | //button[contains(.,'Cancel')]</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-12-14T16:52:50.044468" elapsed="0.034147"/>
+</kw>
+<if>
+<branch type="IF" condition="${has_cancel}">
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-12-14T16:52:50.080549" level="INFO">${cancel_btn} = xpath=(//a[contains(.,'Cancel')] | //button[contains(.,'Cancel')])[1]</msg>
+<var>${cancel_btn}</var>
+<arg>xpath=(//a[contains(.,'Cancel')] | //button[contains(.,'Cancel')])[1]</arg>
+<doc>Returns the given values which can then be assigned to a variable.</doc>
+<status status="PASS" start="2026-12-14T16:52:50.079682" elapsed="0.000983"/>
+</kw>
+<kw name="Scroll Element Into View" owner="SeleniumLibrary">
+<arg>${cancel_btn}</arg>
+<doc>Scrolls the element identified by ``locator`` into view.</doc>
+<status status="PASS" start="2026-12-14T16:52:50.081022" elapsed="0.323591"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-12-14T16:52:50.406514" level="INFO">Clicking element 'xpath=(//a[contains(.,'Cancel')] | //button[contains(.,'Cancel')])[1]'.</msg>
+<arg>${cancel_btn}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-14T16:52:50.405508" elapsed="0.566795"/>
+</kw>
+<status status="PASS" start="2026-12-14T16:52:50.079247" elapsed="0.893241"/>
+</branch>
+<status status="PASS" start="2026-12-14T16:52:50.079179" elapsed="0.893405"/>
+</if>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>Customers</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2026-12-14T16:52:50.973116" elapsed="0.015916"/>
+</kw>
+<kw name="Close CRM Browser" owner="common_keywords" type="TEARDOWN">
+<kw name="Close All Browsers" owner="SeleniumLibrary">
+<doc>Closes all open browsers and resets the browser cache.</doc>
+<status status="PASS" start="2026-12-14T16:52:50.991298" elapsed="2.465647"/>
+</kw>
+<status status="PASS" start="2026-12-14T16:52:50.990349" elapsed="2.467116"/>
+</kw>
+<tag>functional</tag>
+<tag>system</tag>
+<status status="PASS" start="2026-12-14T16:52:42.928038" elapsed="10.530378"/>
+</test>
+<status status="PASS" start="2026-12-14T16:51:41.511580" elapsed="71.950498"/>
+</suite>
+<statistics>
+<total>
+<stat pass="8" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+<stat pass="5" fail="0" skip="0">acceptance</stat>
+<stat pass="4" fail="0" skip="0">functional</stat>
+<stat pass="4" fail="0" skip="0">smoke</stat>
+<stat pass="7" fail="0" skip="0">system</stat>
+</tag>
+<suite>
+<stat name="Crm Tests" id="s1" pass="8" fail="0" skip="0">Crm Tests</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>
